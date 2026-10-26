@@ -240,7 +240,8 @@ html[data-theme="dark"] #land::before {
   flex-shrink: 0;
 }
 
-html[data-theme="dark"] .social-icon[src*="github"] {
+html[data-theme="dark"] .social-icon[src*="github"],
+html[data-theme="dark"] .social-icon[src*="wikipedia"] {
   filter: invert(1);
 }
 

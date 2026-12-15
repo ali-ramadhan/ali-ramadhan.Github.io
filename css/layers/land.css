@@ -211,6 +211,71 @@
   }
 }
 
+/* Fireflies over the forest at night: each drifts on its own slow loop and blinks */
+.fireflies {
+  position: absolute;
+  top: 3%;
+  left: 0;
+  width: 14%;
+  height: 60%;
+  z-index: var(--z-land-life);
+  pointer-events: none;
+  display: none;
+}
+
+html[data-theme="dark"] .fireflies {
+  display: block;
+}
+
+.fireflies span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #eaff8a;
+  box-shadow: 0 0 8px 3px rgb(215, 255, 90, 0.45);
+  opacity: 0;
+  animation:
+    firefly-drift var(--t, 11s) ease-in-out var(--d, 0s) infinite alternate,
+    firefly-blink 3.7s ease-in-out var(--d, 0s) infinite;
+}
+
+@keyframes firefly-drift {
+  0% {
+    translate: 0 0;
+  }
+
+  33% {
+    translate: 14px -10px;
+  }
+
+  66% {
+    translate: -8px -22px;
+  }
+
+  100% {
+    translate: 10px -4px;
+  }
+}
+
+@keyframes firefly-blink {
+  0%,
+  45%,
+  100% {
+    opacity: 0;
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0.15;
+  }
+}
+
 /* Forest Trees */
 .forest-trees {
   position: absolute;
@@ -373,6 +438,10 @@ html[data-theme="dark"] .social-icon[src*="wikipedia"] {
 @media (width <= 768px) {
   #land {
     align-items: flex-start;
+  }
+
+  html[data-theme="dark"] .fireflies {
+    display: none;
   }
 
   /* Add top spacing to content in land section for gap from mountains */

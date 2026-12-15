@@ -92,6 +92,7 @@ html[data-theme="light"] {
   --z-mountains: 31;
   --z-bathymetry: 32;
   --z-surf: 33;
+  --z-land-life: 36;
   --z-content: 40;
   --z-theme-toggle: 1000;
   --z-floating-toc: 1002;

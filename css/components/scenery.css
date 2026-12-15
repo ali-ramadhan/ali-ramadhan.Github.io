@@ -21,7 +21,7 @@
 }
 
 /* Reduced motion: freeze the scenery on its first frame rather than hiding it. The
-   things that fly across the sky (meteors, comets, satellite) start
+   things that fly across the sky (meteors, comets, satellite, airplane) start
    after a delay, so they're never shown at all. */
 @media (prefers-reduced-motion: reduce) {
   .scenery,

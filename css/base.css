@@ -57,6 +57,8 @@ html[data-theme="light"] {
   --storm-base: #8f9bb0;
   --storm-rain: rgb(120, 135, 160, 0.4);
   --storm-shade-opacity: 1;
+  --plane: #f6f8fb;
+  --contrail: rgb(255, 255, 255, 0.85);
 
   /* Layer overlap distances - use dvh (dynamic viewport height) for better mobile support */
   --space-overlap: 20dvh;
@@ -69,6 +71,7 @@ html[data-theme="light"] {
   --z-video-sphere: 15;
   --z-storm: 20;
   --z-cirrus-clouds: 21;
+  --z-airplane: 21;
   --z-alto-clouds: 22;
   --z-cumulus-clouds: 23;
   --z-terrain: 30;

@@ -1,4 +1,4 @@
-/* Resources (formerly Crust) - the solid Earth.
+/* Resources (formerly Crust) - the solid Earth, from sediments down to the mantle.
 
    The layer's background stacks, top to bottom: sedimentary strata at the top
    (css/scenery/strata.svg, tiled sideways; young flat beds over older tilted ones,
@@ -14,8 +14,10 @@
     radial-gradient(0.9px 0.9px at 7px 51px, rgb(255, 255, 255, 0.1), transparent) 0 0 / 59px 67px,
     var(--crust-bg);
   transition: background 0.5s ease;
-  padding: 4rem 0;
   position: relative;
+
+  /* Room below the last box for the mantle */
+  padding: 4rem 0 calc(4rem + 30dvh);
 
   /* Layer sizing */
   min-height: 100dvh;
@@ -64,6 +66,72 @@
   background: url("../scenery/amethyst.svg") center / contain no-repeat;
   opacity: var(--amethyst-opacity);
   pointer-events: none;
+}
+
+/* The mantle at the very bottom of the page: hot, slowly convecting rock. Plumes of
+   hotter material rise and fade while the glow from below breathes. */
+.mantle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38dvh;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    transparent,
+    var(--mantle-1) 35%,
+    var(--mantle-2) 72%,
+    var(--mantle-3)
+  );
+}
+
+.mantle::after {
+  content: "";
+  position: absolute;
+  inset: 45% -10% -20%;
+  background: radial-gradient(closest-side, var(--mantle-glow), transparent);
+  animation: mantle-glow 7s ease-in-out infinite alternate;
+}
+
+.mantle span {
+  position: absolute;
+  left: var(--x);
+  bottom: -70px;
+  width: 180px;
+  height: 180px;
+  margin-left: -90px;
+  background: radial-gradient(closest-side, var(--plume), transparent);
+  opacity: 0;
+  animation: mantle-plume var(--t, 14s) ease-in-out var(--d, 0s) infinite;
+}
+
+@keyframes mantle-glow {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mantle-plume {
+  0% {
+    translate: 0 0;
+    scale: 0.6;
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    translate: var(--dx, 0) -22dvh;
+    scale: 1.4;
+    opacity: 0;
+  }
 }
 
 @media (width <= 900px) {

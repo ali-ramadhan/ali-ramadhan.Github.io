@@ -96,6 +96,11 @@ html[data-theme="light"] {
   --angler: #1c2230;
   --fossil: rgb(35, 14, 0, 0.42);
   --amethyst-opacity: 0.9;
+  --mantle-1: #8a2c12;
+  --mantle-2: #c2410c;
+  --mantle-3: #f97316;
+  --mantle-glow: rgb(255, 214, 120, 0.75);
+  --plume: rgb(255, 190, 80, 0.55);
 
   /* Layer overlap distances - use dvh (dynamic viewport height) for better mobile support */
   --space-overlap: 20dvh;
@@ -206,6 +211,11 @@ html[data-theme="dark"] {
   --angler: #05070b;
   --fossil: rgb(0, 0, 0, 0.45);
   --amethyst-opacity: 0.6;
+  --mantle-1: #4a1408;
+  --mantle-2: #8f2a0a;
+  --mantle-3: #e2560f;
+  --mantle-glow: rgb(255, 170, 60, 0.6);
+  --plume: rgb(255, 150, 50, 0.45);
 
   /* Layer overlap distances inherit from :root */
 }

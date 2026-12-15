@@ -33,7 +33,7 @@ html[data-theme="light"] {
     #0d2650 78%,
     #091c3c 100%
   );
-  --crust-top-color: #8b4513; /* Saddle brown - matches bathymetry SVG */
+  --crust-top-color: #8b4513; /* Saddle brown */
   --crust-bg: linear-gradient(180deg, var(--crust-top-color) 0%, #704214 50%, #5c4033 100%);
   --content-bg: rgb(255, 255, 255, 0.9);
   --content-text: #333;
@@ -83,6 +83,17 @@ html[data-theme="light"] {
   --glint: #fff;
   --ray: rgb(255, 255, 255, 0.11);
   --fish: rgb(16, 45, 85, 0.5);
+  --marine-snow: rgb(255, 255, 255, 0.5);
+  --jelly-1: rgb(255, 200, 235, 0.8);
+  --jelly-2: rgb(200, 165, 255, 0.35);
+  --jelly-glow: transparent;
+  --seafloor-top: #7d6553;
+  --seafloor-mid: #7a4c2c;
+  --nodule: #2e2622;
+  --chimney: #3f3734;
+  --smoke: rgb(45, 38, 36, 0.75);
+  --vent-glow: rgb(255, 130, 50, 0.35);
+  --angler: #1c2230;
 
   /* Layer overlap distances - use dvh (dynamic viewport height) for better mobile support */
   --space-overlap: 20dvh;
@@ -134,7 +145,7 @@ html[data-theme="dark"] {
     #060f19 65%,
     #040a12 100%
   );
-  --crust-top-color: #3d2817; /* Dark brown - matches bathymetry SVG */
+  --crust-top-color: #3d2817; /* Dark brown */
   --crust-bg: linear-gradient(180deg, var(--crust-top-color) 0%, #5a2c0a 50%, #4a2c2a 100%);
   --content-bg: rgb(26, 26, 46, 0.9);
   --content-text: #e0e0e0;
@@ -180,6 +191,17 @@ html[data-theme="dark"] {
   --glint: #cfe3ff;
   --ray: rgb(180, 210, 255, 0.045);
   --fish: rgb(150, 200, 240, 0.25);
+  --marine-snow: rgb(200, 220, 255, 0.4);
+  --jelly-1: rgb(160, 255, 235, 0.85);
+  --jelly-2: rgb(80, 160, 255, 0.4);
+  --jelly-glow: rgb(90, 255, 220, 0.22);
+  --seafloor-top: #2c241f;
+  --seafloor-mid: #33231a;
+  --nodule: #120f0d;
+  --chimney: #1d1917;
+  --smoke: rgb(20, 17, 16, 0.85);
+  --vent-glow: rgb(255, 110, 30, 0.6);
+  --angler: #05070b;
 
   /* Layer overlap distances inherit from :root */
 }

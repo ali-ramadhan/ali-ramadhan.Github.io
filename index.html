@@ -227,19 +227,25 @@
         <span class="fish" style="--x: 65px; --y: 6px; --d: -1.2s"></span>
         <span class="fish" style="--x: 67px; --y: 22px; --d: -0.4s"></span>
       </div>
-      <!-- Ocean bathymetry at the bottom - Light theme -->
-      <object
-        class="ocean-bathymetry-svg light-theme"
-        data="/assets/images/backgrounds/ocean-bathymetry-light.svg"
-        type="image/svg+xml"
-      ></object>
-
-      <!-- Ocean bathymetry at the bottom - Dark theme -->
-      <object
-        class="ocean-bathymetry-svg dark-theme"
-        data="/assets/images/backgrounds/ocean-bathymetry-dark.svg"
-        type="image/svg+xml"
-      ></object>
+      <!-- The abyss: marine snow, a jellyfish, and the seafloor at a mid-ocean ridge -->
+      <div class="abyss scenery" aria-hidden="true">
+        <div class="marine-snow"></div>
+        <div class="jellyfish"><div class="jellyfish-body"></div></div>
+        <div class="seafloor">
+          <div class="seafloor-scene">
+            {% include "scenery/seafloor.html" %}
+            <div class="vent">
+              <span style="--d: 0s; --drift: 14px"></span>
+              <span style="--d: -1s; --drift: 22px"></span>
+              <span style="--d: -2s; --drift: 10px"></span>
+              <span style="--d: -3s; --drift: 26px"></span>
+              <span style="--d: -4s; --drift: 16px"></span>
+              <span style="--d: -5s; --drift: 20px"></span>
+            </div>
+            <div class="angler-lure"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="layer" id="resources">

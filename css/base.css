@@ -82,6 +82,7 @@ html[data-theme="light"] {
   --foam: rgb(255, 255, 255, 0.9);
   --glint: #fff;
   --ray: rgb(255, 255, 255, 0.11);
+  --fish: rgb(16, 45, 85, 0.5);
 
   /* Layer overlap distances - use dvh (dynamic viewport height) for better mobile support */
   --space-overlap: 20dvh;
@@ -102,6 +103,7 @@ html[data-theme="light"] {
   --z-mountains: 31;
   --z-bathymetry: 32;
   --z-surf: 33;
+  --z-sea-life: 34;
   --z-land-life: 36;
   --z-ocean-rays: 31;
   --z-content: 40;
@@ -177,6 +179,7 @@ html[data-theme="dark"] {
   --foam: rgb(190, 210, 230, 0.45);
   --glint: #cfe3ff;
   --ray: rgb(180, 210, 255, 0.045);
+  --fish: rgb(150, 200, 240, 0.25);
 
   /* Layer overlap distances inherit from :root */
 }

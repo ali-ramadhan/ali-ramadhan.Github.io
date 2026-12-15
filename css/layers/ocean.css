@@ -51,6 +51,65 @@
   mask-image: linear-gradient(transparent, #000 7%, #000 12%, transparent);
 }
 
+/* A school of fish in the shallows between the beach and the research box. The
+   school crosses as a group while each fish wiggles on its own. */
+.fish-school {
+  position: absolute;
+  top: -42px;
+  left: 0;
+  width: 80px;
+  height: 30px;
+  z-index: var(--z-sea-life);
+  pointer-events: none;
+  translate: -120px 0;
+  animation: school-swim 64s linear 4s infinite;
+}
+
+.fish {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 11px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--fish);
+  animation: fish-wiggle 1.4s ease-in-out var(--d, 0s) infinite alternate;
+}
+
+/* Tail fin */
+.fish::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -1px;
+  border-left: 5px solid var(--fish);
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+}
+
+@keyframes school-swim {
+  0% {
+    translate: -120px 0;
+  }
+
+  60%,
+  100% {
+    translate: calc(100vw + 40px) 6px;
+  }
+}
+
+@keyframes fish-wiggle {
+  from {
+    translate: 0 -1px;
+    rotate: -4deg;
+  }
+
+  to {
+    translate: 2px 1px;
+    rotate: 4deg;
+  }
+}
+
 /* Ocean bathymetry SVG positioning */
 .ocean-bathymetry-svg {
   position: absolute;

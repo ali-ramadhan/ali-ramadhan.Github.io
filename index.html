@@ -178,6 +178,21 @@
     <section class="layer" id="land">
       <!-- Forest, desert, river and coast (colors come from theme variables) -->
       {% include "scenery/land-terrain.html" %}
+      <!-- Surf washing up the beach and sun glinting off the water -->
+      <div class="coast scenery" aria-hidden="true">
+        <div class="surf"></div>
+        <div class="surf surf-outer"></div>
+        <div class="glints">
+          <span style="--x: 7%; --y: 30%; --t: 3.1s; --d: -0.6s"></span>
+          <span style="--x: 19%; --y: 62%; --t: 2.7s; --d: -1.9s"></span>
+          <span style="--x: 31%; --y: 40%; --t: 3.6s; --d: -2.4s"></span>
+          <span style="--x: 44%; --y: 70%; --t: 2.9s; --d: -0.2s"></span>
+          <span style="--x: 57%; --y: 35%; --t: 3.3s; --d: -1.4s"></span>
+          <span style="--x: 68%; --y: 66%; --t: 2.6s; --d: -2.1s"></span>
+          <span style="--x: 80%; --y: 45%; --t: 3.8s; --d: -3s"></span>
+          <span style="--x: 92%; --y: 72%; --t: 3s; --d: -1.1s"></span>
+        </div>
+      </div>
 
       <!-- Forest of trees (background scenery) -->
       <div class="forest-trees"></div>

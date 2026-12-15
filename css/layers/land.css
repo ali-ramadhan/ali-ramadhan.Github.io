@@ -128,6 +128,89 @@
     fill 0.5s ease;
 }
 
+/* The coast: the bottom 80/680 of the layer, which is exactly where the terrain's
+   coastline is (viewBox y 600-680), so anything sized to it stretches the same way */
+.coast {
+  position: absolute;
+  inset: calc(600 / 680 * 100%) 0 0;
+  z-index: var(--z-surf);
+  pointer-events: none;
+}
+
+/* Surf: two foam lines wash up the beach and back, out of phase. Each is a mask of the
+   coastline (css/scenery/surf.svg, viewBox y 600-680) stretched over the coast. */
+.surf {
+  position: absolute;
+  inset: 0;
+  mask: url("../scenery/surf.svg") 0 0 / 100% 100% no-repeat;
+  background: var(--foam);
+  animation: surf-wash 6s ease-in-out infinite;
+}
+
+.surf-outer {
+  inset: calc(9 / 80 * 100%) 0 calc(-9 / 80 * 100%);
+  animation-name: surf-wash-outer;
+  animation-delay: -3s;
+}
+
+@keyframes surf-wash {
+  0%,
+  100% {
+    translate: 0 3px;
+    opacity: 0.3;
+  }
+
+  50% {
+    translate: 0 -1px;
+    opacity: 1;
+  }
+}
+
+@keyframes surf-wash-outer {
+  0%,
+  100% {
+    translate: 0 2px;
+    opacity: 0.1;
+  }
+
+  50% {
+    translate: 0 -1px;
+    opacity: 0.55;
+  }
+}
+
+/* Sun (or moon) glinting off the water past the beach */
+.glints {
+  position: absolute;
+  inset: calc(52 / 80 * 100%) 0 0;
+}
+
+.glints span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 7px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--glint);
+  opacity: 0;
+  animation: glint var(--t, 3s) ease-in-out var(--d, 0s) infinite;
+}
+
+@keyframes glint {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    scale: 0.4 1;
+  }
+
+  82% {
+    opacity: 0.9;
+    scale: 1;
+  }
+}
+
 /* Forest Trees */
 .forest-trees {
   position: absolute;

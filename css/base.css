@@ -70,6 +70,8 @@ html[data-theme="light"] {
   --beach-2: #f4e4bc;
   --river-1: #87ceeb;
   --river-2: #4682b4;
+  --foam: rgb(255, 255, 255, 0.9);
+  --glint: #fff;
 
   /* Layer overlap distances - use dvh (dynamic viewport height) for better mobile support */
   --space-overlap: 20dvh;
@@ -89,6 +91,7 @@ html[data-theme="light"] {
   --z-terrain: 30;
   --z-mountains: 31;
   --z-bathymetry: 32;
+  --z-surf: 33;
   --z-content: 40;
   --z-theme-toggle: 1000;
   --z-floating-toc: 1002;
@@ -151,6 +154,8 @@ html[data-theme="dark"] {
   --beach-2: #6b5b47;
   --river-1: #2c5f75;
   --river-2: #1a4960;
+  --foam: rgb(190, 210, 230, 0.45);
+  --glint: #cfe3ff;
 
   /* Layer overlap distances inherit from :root */
 }

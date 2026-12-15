@@ -6,9 +6,13 @@
   z-index: var(--z-comets);
   opacity: 0;
 
-  /* Each comet sits at its (off-screen) start point and its animation only moves it
-     with `translate`, which the compositor runs without layout. js/comet-rotation.js
-     sets --comet-rotation so the tail points away from the sun. */
+  /* Each comet starts off-screen and flies (--flight-x, --flight-y) in a straight
+     line while its tail stays pointed away from the sun. Both animations only change
+     individual transforms and opacity, so they run on the compositor. */
+  animation:
+    comet-flight 75s linear infinite,
+    comet-aim 75s linear infinite;
+  animation-delay: var(--takeoff);
 }
 
 /* Comet nucleus (head) */
@@ -54,79 +58,35 @@
 
 /* Comet 1 - From top-left across to right */
 .comet1 {
+  --flight-x: calc(110vw + 100px);
+  --flight-y: 30vh;
+  --takeoff: 5s;
+
   top: 10%;
   left: -100px;
-  transform: rotate(var(--comet-rotation, 180deg));
-  animation: comet-path-1 75s linear 5s infinite;
-}
-
-@keyframes comet-path-1 {
-  0% {
-    translate: 0 0;
-    opacity: 0;
-  }
-
-  1% {
-    opacity: 1;
-  }
-
-  13% {
-    translate: calc(110vw + 100px) 30vh;
-    opacity: 1;
-  }
-
-  13.5% {
-    opacity: 0;
-  }
-
-  100% {
-    translate: calc(110vw + 100px) 30vh;
-    opacity: 0;
-  }
 }
 
 /* Comet 2 - From top-left moving diagonally down-right */
 .comet2 {
+  --flight-x: 90vw;
+  --flight-y: calc(50vh + 50px);
+  --takeoff: 30s;
+
   top: -50px;
   left: 20%;
-  transform: rotate(var(--comet-rotation, 180deg));
-  animation: comet-path-2 75s linear 30s infinite;
-}
-
-@keyframes comet-path-2 {
-  0% {
-    translate: 0 0;
-    opacity: 0;
-  }
-
-  1% {
-    opacity: 1;
-  }
-
-  13% {
-    translate: 90vw calc(50vh + 50px);
-    opacity: 1;
-  }
-
-  13.5% {
-    opacity: 0;
-  }
-
-  100% {
-    translate: 90vw calc(50vh + 50px);
-    opacity: 0;
-  }
 }
 
 /* Comet 3 - From top-right moving diagonally down-left */
 .comet3 {
+  --flight-x: calc(-110vw - 100px);
+  --flight-y: 45vh;
+  --takeoff: 55s;
+
   top: 10%;
   left: 110%;
-  transform: rotate(var(--comet-rotation, 180deg));
-  animation: comet-path-3 75s linear 55s infinite;
 }
 
-@keyframes comet-path-3 {
+@keyframes comet-flight {
   0% {
     translate: 0 0;
     opacity: 0;
@@ -137,7 +97,7 @@
   }
 
   13% {
-    translate: calc(-110vw - 100px) 45vh;
+    translate: var(--flight-x) var(--flight-y);
     opacity: 1;
   }
 
@@ -146,7 +106,28 @@
   }
 
   100% {
-    translate: calc(-110vw - 100px) 45vh;
+    translate: var(--flight-x) var(--flight-y);
     opacity: 0;
   }
+}
+
+/* A stand-in: js/comet-rotation.js replaces these keyframes with the real angles */
+@keyframes comet-aim {
+  from,
+  to {
+    rotate: 180deg;
+  }
+}
+
+/* Registered as lengths so the script can read them in px */
+@property --flight-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --flight-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
 }

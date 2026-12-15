@@ -6,7 +6,9 @@
   z-index: var(--z-comets);
   opacity: 0;
 
-  /* Initial position off-screen, will be positioned by individual comet classes */
+  /* Each comet sits at its (off-screen) start point and its animation only moves it
+     with `translate`, which the compositor runs without layout. js/comet-rotation.js
+     sets --comet-rotation so the tail points away from the sun. */
 }
 
 /* Comet nucleus (head) */
@@ -55,14 +57,12 @@
   top: 10%;
   left: -100px;
   transform: rotate(var(--comet-rotation, 180deg));
-  animation: comet-path-1 75s linear infinite;
-  animation-delay: 5s;
+  animation: comet-path-1 75s linear 5s infinite;
 }
 
 @keyframes comet-path-1 {
   0% {
-    top: 10%;
-    left: -100px;
+    translate: 0 0;
     opacity: 0;
   }
 
@@ -71,8 +71,7 @@
   }
 
   13% {
-    top: 40%;
-    left: 110%;
+    translate: calc(110vw + 100px) 30vh;
     opacity: 1;
   }
 
@@ -81,8 +80,7 @@
   }
 
   100% {
-    top: 40%;
-    left: 110%;
+    translate: calc(110vw + 100px) 30vh;
     opacity: 0;
   }
 }
@@ -92,14 +90,12 @@
   top: -50px;
   left: 20%;
   transform: rotate(var(--comet-rotation, 180deg));
-  animation: comet-path-2 75s linear infinite;
-  animation-delay: 30s;
+  animation: comet-path-2 75s linear 30s infinite;
 }
 
 @keyframes comet-path-2 {
   0% {
-    top: -50px;
-    left: 20%;
+    translate: 0 0;
     opacity: 0;
   }
 
@@ -108,8 +104,7 @@
   }
 
   13% {
-    top: 50%;
-    left: 110%;
+    translate: 90vw calc(50vh + 50px);
     opacity: 1;
   }
 
@@ -118,8 +113,7 @@
   }
 
   100% {
-    top: 50%;
-    left: 110%;
+    translate: 90vw calc(50vh + 50px);
     opacity: 0;
   }
 }
@@ -129,14 +123,12 @@
   top: 10%;
   left: 110%;
   transform: rotate(var(--comet-rotation, 180deg));
-  animation: comet-path-3 75s linear infinite;
-  animation-delay: 55s;
+  animation: comet-path-3 75s linear 55s infinite;
 }
 
 @keyframes comet-path-3 {
   0% {
-    top: 10%;
-    left: 110%;
+    translate: 0 0;
     opacity: 0;
   }
 
@@ -145,8 +137,7 @@
   }
 
   13% {
-    top: 55%;
-    left: -100px;
+    translate: calc(-110vw - 100px) 45vh;
     opacity: 1;
   }
 
@@ -155,8 +146,7 @@
   }
 
   100% {
-    top: 55%;
-    left: -100px;
+    translate: calc(-110vw - 100px) 45vh;
     opacity: 0;
   }
 }

@@ -1,6 +1,11 @@
 /* Meteor Elements - Colored by chemical composition */
 
-/* Different meteor compositions produce different colors when burning in the atmosphere */
+/* Different meteor compositions produce different colors when burning in the atmosphere.
+
+   Each meteor sits at its start point rotated to its heading, and its animation
+   only moves it with `translate` (compositor-only, no layout). The translation is
+   (cos θ, sin θ) × distance in vw for both axes, so it flies exactly along its own
+   streak. */
 .meteor {
   position: absolute;
   width: 100px;
@@ -25,17 +30,15 @@
 .meteor1 {
   top: 5%;
   left: 10%;
-  transform: rotate(45deg);
-  animation: meteor-1 40s linear infinite;
-  animation-delay: 2s;
+  rotate: 45deg;
+  animation: meteor-1 40s linear 2s infinite;
 
   /* Yellow gradient for iron - already set in base class */
 }
 
 @keyframes meteor-1 {
   0% {
-    top: 5%;
-    left: 10%;
+    translate: 0 0;
     opacity: 0;
   }
 
@@ -44,8 +47,7 @@
   }
 
   1.8% {
-    top: 30%;
-    left: 35%;
+    translate: 25.5vw 25.5vw;
     opacity: 1;
   }
 
@@ -54,8 +56,7 @@
   }
 
   100% {
-    top: 30%;
-    left: 35%;
+    translate: 25.5vw 25.5vw;
     opacity: 0;
   }
 }
@@ -66,9 +67,8 @@
 .meteor2 {
   top: 8%;
   left: 50%;
-  transform: rotate(55deg);
-  animation: meteor-2 45s linear infinite;
-  animation-delay: 12s;
+  rotate: 55deg;
+  animation: meteor-2 45s linear 12s infinite;
   background: linear-gradient(
     270deg,
     rgb(255, 50, 50, 1) 0%,
@@ -80,8 +80,7 @@
 
 @keyframes meteor-2 {
   0% {
-    top: 8%;
-    left: 50%;
+    translate: 0 0;
     opacity: 0;
   }
 
@@ -90,8 +89,7 @@
   }
 
   1.6% {
-    top: 35%;
-    left: 70%;
+    translate: 17.2vw 24.6vw;
     opacity: 1;
   }
 
@@ -100,8 +98,7 @@
   }
 
   100% {
-    top: 35%;
-    left: 70%;
+    translate: 17.2vw 24.6vw;
     opacity: 0;
   }
 }
@@ -112,9 +109,8 @@
 .meteor3 {
   top: 20%;
   left: 15%;
-  transform: rotate(40deg);
-  animation: meteor-3 38s linear infinite;
-  animation-delay: 23s;
+  rotate: 40deg;
+  animation: meteor-3 38s linear 23s infinite;
   background: linear-gradient(
     270deg,
     rgb(200, 50, 255, 1) 0%,
@@ -126,8 +122,7 @@
 
 @keyframes meteor-3 {
   0% {
-    top: 20%;
-    left: 15%;
+    translate: 0 0;
     opacity: 0;
   }
 
@@ -136,8 +131,7 @@
   }
 
   1.9% {
-    top: 40%;
-    left: 45%;
+    translate: 27.6vw 23.1vw;
     opacity: 1;
   }
 
@@ -146,8 +140,7 @@
   }
 
   100% {
-    top: 40%;
-    left: 45%;
+    translate: 27.6vw 23.1vw;
     opacity: 0;
   }
 }
@@ -158,9 +151,8 @@
 .meteor4 {
   top: 3%;
   left: 25%;
-  transform: rotate(48deg);
-  animation: meteor-4 42s linear infinite;
-  animation-delay: 32s;
+  rotate: 48deg;
+  animation: meteor-4 42s linear 32s infinite;
   background: linear-gradient(
     270deg,
     rgb(255, 140, 0, 1) 0%,
@@ -172,8 +164,7 @@
 
 @keyframes meteor-4 {
   0% {
-    top: 3%;
-    left: 25%;
+    translate: 0 0;
     opacity: 0;
   }
 
@@ -182,8 +173,7 @@
   }
 
   2% {
-    top: 35%;
-    left: 55%;
+    translate: 26.8vw 29.7vw;
     opacity: 1;
   }
 
@@ -192,8 +182,7 @@
   }
 
   100% {
-    top: 35%;
-    left: 55%;
+    translate: 26.8vw 29.7vw;
     opacity: 0;
   }
 }
@@ -204,9 +193,8 @@
 .meteor5 {
   top: 12%;
   left: 60%;
-  transform: rotate(50deg);
-  animation: meteor-5 35s linear infinite;
-  animation-delay: 18s;
+  rotate: 50deg;
+  animation: meteor-5 35s linear 18s infinite;
   background: linear-gradient(
     270deg,
     rgb(0, 255, 255, 1) 0%,
@@ -218,8 +206,7 @@
 
 @keyframes meteor-5 {
   0% {
-    top: 12%;
-    left: 60%;
+    translate: 0 0;
     opacity: 0;
   }
 
@@ -228,8 +215,7 @@
   }
 
   1.4% {
-    top: 30%;
-    left: 80%;
+    translate: 16.7vw 19.9vw;
     opacity: 1;
   }
 
@@ -238,8 +224,7 @@
   }
 
   100% {
-    top: 30%;
-    left: 80%;
+    translate: 16.7vw 19.9vw;
     opacity: 0;
   }
 }

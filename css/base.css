@@ -23,7 +23,16 @@ html[data-theme="light"] {
     #c8e6ff 100%
   );
   --ocean-top-color: #4682b4; /* Steel blue */
-  --ocean-bg: linear-gradient(180deg, var(--ocean-top-color) 0%, #191970 100%);
+  --ocean-bg: linear-gradient(
+    180deg,
+    var(--ocean-top-color) 0%,
+    #3a74a8 3%,
+    #2a5f95 12%,
+    #1d4a7d 30%,
+    #143765 55%,
+    #0d2650 78%,
+    #091c3c 100%
+  );
   --crust-top-color: #8b4513; /* Saddle brown - matches bathymetry SVG */
   --crust-bg: linear-gradient(180deg, var(--crust-top-color) 0%, #704214 50%, #5c4033 100%);
   --content-bg: rgb(255, 255, 255, 0.9);
@@ -72,6 +81,7 @@ html[data-theme="light"] {
   --river-2: #4682b4;
   --foam: rgb(255, 255, 255, 0.9);
   --glint: #fff;
+  --ray: rgb(255, 255, 255, 0.11);
 
   /* Layer overlap distances - use dvh (dynamic viewport height) for better mobile support */
   --space-overlap: 20dvh;
@@ -93,6 +103,7 @@ html[data-theme="light"] {
   --z-bathymetry: 32;
   --z-surf: 33;
   --z-land-life: 36;
+  --z-ocean-rays: 31;
   --z-content: 40;
   --z-theme-toggle: 1000;
   --z-floating-toc: 1002;
@@ -112,7 +123,15 @@ html[data-theme="dark"] {
     #253040 100%
   );
   --ocean-top-color: #0f2536; /* Dark ocean blue */
-  --ocean-bg: linear-gradient(180deg, var(--ocean-top-color) 0%, #0c1426 100%);
+  --ocean-bg: linear-gradient(
+    180deg,
+    var(--ocean-top-color) 0%,
+    #0d2131 3%,
+    #0a1a29 12%,
+    #081521 35%,
+    #060f19 65%,
+    #040a12 100%
+  );
   --crust-top-color: #3d2817; /* Dark brown - matches bathymetry SVG */
   --crust-bg: linear-gradient(180deg, var(--crust-top-color) 0%, #5a2c0a 50%, #4a2c2a 100%);
   --content-bg: rgb(26, 26, 46, 0.9);
@@ -157,6 +176,7 @@ html[data-theme="dark"] {
   --river-2: #1a4960;
   --foam: rgb(190, 210, 230, 0.45);
   --glint: #cfe3ff;
+  --ray: rgb(180, 210, 255, 0.045);
 
   /* Layer overlap distances inherit from :root */
 }

@@ -1,4 +1,8 @@
-/* Ocean */
+/* Ocean
+
+   The background darkens through the ocean's depth zones: the sunlight zone at the
+   top (0-200 m), the twilight zone (200-1000 m), then the midnight zone and the
+   abyss. */
 #ocean {
   background: var(--ocean-bg);
   transition: background 0.5s ease;
@@ -20,6 +24,31 @@
 /* Ocean content spacing */
 #ocean .content {
   margin-bottom: 30dvh; /* Add space below content box above bathymetry - scales with viewport */
+}
+
+/* Sunlight zone: light shafts slanting down from the surface and fading with depth.
+   Deliberately static: they sit behind the research box, and anything moving there
+   would make the box's backdrop blur re-render every frame. */
+.ocean-rays {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 110vh;
+  z-index: var(--z-ocean-rays);
+  pointer-events: none;
+  background:
+    linear-gradient(100deg, transparent 6%, var(--ray) 8.5%, transparent 11%),
+    linear-gradient(97deg, transparent 19%, var(--ray) 20.5%, transparent 23%),
+    linear-gradient(103deg, transparent 33%, var(--ray) 36%, transparent 38%),
+    linear-gradient(99deg, transparent 52%, var(--ray) 54%, transparent 57%),
+    linear-gradient(102deg, transparent 68%, var(--ray) 71%, transparent 73%),
+    linear-gradient(98deg, transparent 83%, var(--ray) 85%, transparent 88%),
+    linear-gradient(var(--ray), transparent 30%);
+
+  /* Fade in below the layer's top edge so there's no seam with the land layer's
+     strip of sea, then fade out with depth */
+  mask-image: linear-gradient(transparent, #000 7%, #000 12%, transparent);
 }
 
 /* Ocean bathymetry SVG positioning */

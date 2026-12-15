@@ -1,34 +1,38 @@
-/* Cloud Animation Keyframes - Traveling across sky */
+/* Cloud Animation Keyframes - Traveling across sky
+
+   These animate the individual `translate` property rather than `transform`, so a
+   cloud's own static `transform` (e.g. the tilt of a cirrus streak) is kept while it
+   travels, and the motion stays compositor-only. */
 
 /* Cirrus clouds: Fast jet stream, left to right */
 @keyframes cirrus-travel {
   0% {
-    transform: translateX(-120vw);
+    translate: -120vw 0;
   }
 
   100% {
-    transform: translateX(120vw);
+    translate: 120vw 0;
   }
 }
 
 /* Altostratus clouds: Medium speed, right to left for visual contrast */
 @keyframes altostratus-travel {
   0% {
-    transform: translateX(120vw);
+    translate: 120vw 0;
   }
 
   100% {
-    transform: translateX(-120vw);
+    translate: -120vw 0;
   }
 }
 
 /* Cumulus clouds: Slow surface winds, left to right */
 @keyframes cumulus-travel {
   0% {
-    transform: translateX(-120vw);
+    translate: -120vw 0;
   }
 
   100% {
-    transform: translateX(120vw);
+    translate: 120vw 0;
   }
 }

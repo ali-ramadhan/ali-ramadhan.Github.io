@@ -20,6 +20,23 @@
   animation-play-state: paused !important;
 }
 
+/* The page opens on the land layer, so most of the scenery starts far off-screen.
+   content-visibility lets the browser skip painting (and rasterizing) these
+   containers' contents until they come near the viewport, instead of doing it all
+   while the page is loading. They're all absolutely positioned with explicit sizes,
+   so skipping their contents can't shift the layout. */
+.space-scenery,
+.cirrus-clouds,
+.altostratus-clouds,
+.cumulus-clouds,
+.mountain-range,
+.coast,
+.fireflies,
+.abyss,
+.mantle {
+  content-visibility: auto;
+}
+
 /* Reduced motion: freeze the scenery on its first frame rather than hiding it. The
    things that fly across the sky (meteors, comets, satellite, airplane, birds) start
    after a delay, so they're never shown at all. */

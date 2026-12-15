@@ -59,6 +59,7 @@ html[data-theme="light"] {
   --storm-shade-opacity: 1;
   --plane: #f6f8fb;
   --contrail: rgb(255, 255, 255, 0.85);
+  --bird: #2f3640;
 
   /* Layer overlap distances - use dvh (dynamic viewport height) for better mobile support */
   --space-overlap: 20dvh;
@@ -74,6 +75,7 @@ html[data-theme="light"] {
   --z-airplane: 21;
   --z-alto-clouds: 22;
   --z-cumulus-clouds: 23;
+  --z-birds: 24;
   --z-terrain: 30;
   --z-mountains: 31;
   --z-bathymetry: 32;

@@ -557,6 +557,118 @@ html[data-theme="dark"] .airplane::after {
   }
 }
 
+/* A loose V of birds gliding across the lower sky by day (they roost at night).
+   Each bird is a pair of curved strokes; flapping flips them between up (∩) and
+   down (∪) with a single scale animation per bird. */
+.bird-flock {
+  position: absolute;
+  top: calc(var(--space-overlap) + 41%);
+  left: 0;
+  width: 60px;
+  height: 40px;
+  z-index: var(--z-birds);
+  translate: 105vw 0;
+  animation: flock-flight 70s linear 6s infinite;
+}
+
+html[data-theme="dark"] .bird-flock {
+  display: none;
+}
+
+.bird {
+  position: absolute;
+  width: 14px;
+  height: 7px;
+  transform-origin: 50% 1px;
+  animation: flap 0.45s ease-in-out var(--flap-delay, 0s) infinite alternate;
+}
+
+.bird::before,
+.bird::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid var(--bird);
+  border-radius: 50% 50% 0 0;
+}
+
+.bird::before {
+  left: 0;
+}
+
+.bird::after {
+  right: 0;
+}
+
+.bird:nth-child(1) {
+  left: 0;
+  top: 16px;
+}
+
+.bird:nth-child(2) {
+  --flap-delay: -0.7s;
+
+  left: 15px;
+  top: 7px;
+}
+
+.bird:nth-child(3) {
+  --flap-delay: -1.3s;
+
+  left: 17px;
+  top: 26px;
+}
+
+.bird:nth-child(4) {
+  --flap-delay: -0.4s;
+
+  left: 31px;
+  top: 0;
+}
+
+.bird:nth-child(5) {
+  --flap-delay: -1.9s;
+
+  left: 34px;
+  top: 33px;
+}
+
+/* Gliding on a gently undulating path, climbing a little */
+@keyframes flock-flight {
+  0% {
+    translate: 105vw 0;
+  }
+
+  10% {
+    translate: 80vw -1.5dvh;
+  }
+
+  20% {
+    translate: 54vw -1dvh;
+  }
+
+  30% {
+    translate: 27vw -4dvh;
+  }
+
+  40%,
+  100% {
+    translate: -80px -7dvh;
+  }
+}
+
+@keyframes flap {
+  from {
+    scale: 1 1;
+  }
+
+  to {
+    scale: 0.9 -0.6;
+  }
+}
+
 /* Blog Post Listing Styles for Homepage */
 .blog-posts-simple {
   list-style-type: disc;

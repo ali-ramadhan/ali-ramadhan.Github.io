@@ -94,6 +94,8 @@ html[data-theme="light"] {
   --smoke: rgb(45, 38, 36, 0.75);
   --vent-glow: rgb(255, 130, 50, 0.35);
   --angler: #1c2230;
+  --fossil: rgb(35, 14, 0, 0.42);
+  --amethyst-opacity: 0.9;
 
   /* Layer overlap distances - use dvh (dynamic viewport height) for better mobile support */
   --space-overlap: 20dvh;
@@ -202,6 +204,8 @@ html[data-theme="dark"] {
   --smoke: rgb(20, 17, 16, 0.85);
   --vent-glow: rgb(255, 110, 30, 0.6);
   --angler: #05070b;
+  --fossil: rgb(0, 0, 0, 0.45);
+  --amethyst-opacity: 0.6;
 
   /* Layer overlap distances inherit from :root */
 }

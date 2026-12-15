@@ -1,6 +1,18 @@
-/* Resources (formerly Crust) */
+/* Resources (formerly Crust) - the solid Earth.
+
+   The layer's background stacks, top to bottom: sedimentary strata at the top
+   (css/scenery/strata.svg, tiled sideways; young flat beds over older tilted ones,
+   with the erosion surface between them forming an angular unconformity), a tiled
+   speckle of mineral grains, and the crust gradient. It's all static, so it paints
+   once. */
 #resources {
-  background: var(--crust-bg);
+  background:
+    url("../scenery/strata.svg") left top / 900px 620px repeat-x,
+    radial-gradient(1px 1px at 13px 17px, rgb(0, 0, 0, 0.3), transparent) 0 0 / 73px 61px,
+    radial-gradient(1.2px 1.2px at 47px 41px, rgb(255, 255, 255, 0.12), transparent) 0 0 / 73px 61px,
+    radial-gradient(1px 1px at 29px 23px, rgb(0, 0, 0, 0.25), transparent) 0 0 / 59px 67px,
+    radial-gradient(0.9px 0.9px at 7px 51px, rgb(255, 255, 255, 0.1), transparent) 0 0 / 59px 67px,
+    var(--crust-bg);
   transition: background 0.5s ease;
   padding: 4rem 0;
   position: relative;
@@ -15,4 +27,49 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
+}
+
+/* Fossils in the sedimentary beds and amethyst crystals in a cavity deeper down,
+   placed in the margins beside the publications */
+.fossil {
+  position: absolute;
+  background: var(--fossil);
+  pointer-events: none;
+}
+
+.fossil-ammonite {
+  top: 150px;
+  left: 3%;
+  width: 84px;
+  height: 84px;
+  rotate: -12deg;
+  mask: url("../scenery/ammonite.svg") center / contain no-repeat;
+}
+
+.fossil-trilobite {
+  top: 300px;
+  right: 4%;
+  width: 50px;
+  height: 78px;
+  rotate: 18deg;
+  mask: url("../scenery/trilobite.svg") center / contain no-repeat;
+}
+
+.amethyst {
+  position: absolute;
+  top: 42%;
+  left: 2.5%;
+  width: 110px;
+  height: 98px;
+  background: url("../scenery/amethyst.svg") center / contain no-repeat;
+  opacity: var(--amethyst-opacity);
+  pointer-events: none;
+}
+
+@media (width <= 900px) {
+  /* No margins beside the boxes to show these in */
+  .fossil,
+  .amethyst {
+    display: none;
+  }
 }

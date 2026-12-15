@@ -52,6 +52,11 @@ html[data-theme="light"] {
   --cumulus-top: #fff;
   --cumulus-shade: #e0e8f1;
   --cumulus-base: #c8d5e3;
+  --storm-top: #fff;
+  --storm-mid: #eef3f8;
+  --storm-base: #8f9bb0;
+  --storm-rain: rgb(120, 135, 160, 0.4);
+  --storm-shade-opacity: 1;
 
   /* Layer overlap distances - use dvh (dynamic viewport height) for better mobile support */
   --space-overlap: 20dvh;
@@ -62,6 +67,7 @@ html[data-theme="light"] {
   --z-meteors: 0;
   --z-celestial: 10;
   --z-video-sphere: 15;
+  --z-storm: 20;
   --z-cirrus-clouds: 21;
   --z-alto-clouds: 22;
   --z-cumulus-clouds: 23;
@@ -115,6 +121,11 @@ html[data-theme="dark"] {
   --cumulus-top: #5c6286;
   --cumulus-shade: #474c70;
   --cumulus-base: #393d5b;
+  --storm-top: #4a5070;
+  --storm-mid: #363b58;
+  --storm-base: #1e2236;
+  --storm-rain: rgb(140, 150, 190, 0.25);
+  --storm-shade-opacity: 0.6;
 
   /* Layer overlap distances inherit from :root */
 }

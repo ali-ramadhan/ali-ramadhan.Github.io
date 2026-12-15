@@ -42,6 +42,7 @@
     <link rel="stylesheet" href="/css/layers/resources.css" />
     <link rel="stylesheet" href="/css/components/scenery.css" />
     <link rel="stylesheet" href="/css/components/aurora.css" />
+    <link rel="stylesheet" href="/css/components/storm.css" />
     <link rel="stylesheet" href="/css/components/ui-controls.css" />
     <link rel="stylesheet" href="/css/components/research.css" />
     <link rel="stylesheet" href="/css/components/sun.css" />
@@ -126,6 +127,12 @@
 
     <section class="layer scenery" id="atmosphere">
       <div class="content">{% include "blog-listing.html" %}</div>
+      <!-- Distant thunderstorm on the horizon -->
+      <div class="storm" aria-hidden="true">
+        <div class="storm-rain"></div>
+        <div class="storm-bolt"></div>
+        <div class="storm-cloud"></div>
+      </div>
       <!-- Cirrus clouds (highest altitude) -->
       <div class="cirrus-clouds">
         <div class="cirrus-cloud cirrus1"></div>

@@ -1,6 +1,10 @@
 /* Outer Space */
 #outer-space {
-  background: var(--outer-space-bg);
+  /* Two faint nebulae over the base gradient */
+  background:
+    radial-gradient(ellipse 42% 32% at 14% 30%, var(--nebula-a), transparent 70%),
+    radial-gradient(ellipse 36% 28% at 86% 64%, var(--nebula-b), transparent 70%),
+    var(--outer-space-bg);
   color: white;
   transition: background 0.5s ease;
   position: relative;
@@ -14,10 +18,20 @@
   padding-bottom: 10dvh;
 }
 
+/* Decorative sky behind the video sphere. Clipped to the layer so off-screen comets
+   and the rotated Milky Way can't widen the page. */
+.space-scenery {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Hand-placed brighter stars (static: twinkling is left to .twinkle-stars so the
+   whole sky doesn't pulse in unison) */
 .stars {
   position: absolute;
-  width: 100%;
-  height: 120%;
+  inset: 0;
   background-image:
     radial-gradient(1px 1px at 12% 18%, var(--star-color-1), transparent),
     radial-gradient(1px 1px at 23% 7%, var(--star-color-2), transparent),
@@ -105,8 +119,6 @@
     radial-gradient(1px 1px at 98% 22%, var(--star-color-3), transparent);
   background-repeat: no-repeat;
   background-size: 100% 100%;
-  transition: background-image 0.5s ease;
-  animation: twinkle 4s ease-in-out infinite;
   mask: linear-gradient(
     to bottom,
     white 0%,
@@ -117,15 +129,122 @@
   );
 }
 
+/* Star dust and colored stars, tiled at odd sizes so the repeat isn't noticeable */
+.stars::before,
+.stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.stars::before {
+  background-image:
+    radial-gradient(0.8px 0.8px at 17px 23px, rgb(255, 255, 255, 0.75), transparent),
+    radial-gradient(0.8px 0.8px at 83px 61px, rgb(220, 230, 255, 0.65), transparent),
+    radial-gradient(0.8px 0.8px at 141px 17px, rgb(255, 255, 255, 0.55), transparent),
+    radial-gradient(0.8px 0.8px at 47px 131px, rgb(255, 245, 230, 0.65), transparent),
+    radial-gradient(0.8px 0.8px at 173px 103px, rgb(255, 255, 255, 0.6), transparent),
+    radial-gradient(0.8px 0.8px at 109px 173px, rgb(220, 230, 255, 0.55), transparent),
+    radial-gradient(0.8px 0.8px at 199px 151px, rgb(255, 255, 255, 0.65), transparent),
+    radial-gradient(0.8px 0.8px at 11px 89px, rgb(255, 255, 255, 0.5), transparent),
+    radial-gradient(0.8px 0.8px at 131px 71px, rgb(255, 250, 240, 0.45), transparent);
+  background-size: 211px 197px;
+}
+
+/* Stars come in colors set by surface temperature: hot blue-white, Sun-like
+   yellow-white, cooler orange and red giants */
+.stars::after {
+  background-image:
+    radial-gradient(1.3px 1.3px at 61px 47px, #cfe0ff, transparent),
+    radial-gradient(1.2px 1.2px at 251px 131px, #ffe7b8, transparent),
+    radial-gradient(1.4px 1.4px at 157px 263px, #ffc59a, transparent),
+    radial-gradient(1.2px 1.2px at 331px 311px, #bcd4ff, transparent),
+    radial-gradient(1.3px 1.3px at 23px 223px, #ff9f8a, transparent),
+    radial-gradient(1.2px 1.2px at 293px 29px, #fff4dc, transparent);
+  background-size: 389px 353px;
+}
+
+/* Individually twinkling stars: position, color, period and phase come from inline
+   custom properties in index.html. Tiny elements keep compositor memory negligible
+   (unlike fading a full-screen star layer). */
+.twinkle-stars span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--c, #fff);
+  box-shadow: 0 0 6px 1px rgb(255, 255, 255, 0.35);
+  animation: twinkle var(--t, 4s) ease-in-out var(--d, 0s) infinite;
+}
+
+/* The brightest few get diffraction spikes */
+.twinkle-stars .spiky::before,
+.twinkle-stars .spiky::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 1px;
+  width: 17px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--c, #fff), transparent);
+}
+
+.twinkle-stars .spiky::after {
+  rotate: 90deg;
+}
+
 @keyframes twinkle {
   0%,
   100% {
     opacity: 1;
+    scale: 1;
   }
 
   50% {
-    opacity: 0.7;
+    opacity: 0.3;
+    scale: 0.6;
   }
+}
+
+/* The Milky Way: a broad glowing band with brighter star clouds, a dark dust rift
+   and dense star dust (the dust tile is masked to the band) */
+.milky-way {
+  position: absolute;
+  top: 6%;
+  left: -15%;
+  width: 130%;
+  height: 34%;
+  rotate: -16deg;
+  opacity: var(--milky-way-opacity);
+  background:
+    radial-gradient(ellipse 36% 10% at 44% 53%, rgb(3, 4, 16, 0.55), transparent),
+    radial-gradient(ellipse 20% 8% at 70% 47%, rgb(3, 4, 16, 0.45), transparent),
+    radial-gradient(ellipse 13% 30% at 28% 48%, rgb(210, 215, 255, 0.13), transparent),
+    radial-gradient(ellipse 17% 34% at 57% 51%, rgb(235, 225, 255, 0.15), transparent),
+    radial-gradient(ellipse 11% 26% at 83% 50%, rgb(205, 218, 255, 0.11), transparent),
+    radial-gradient(
+      closest-side,
+      rgb(190, 200, 255, 0.15),
+      rgb(170, 180, 255, 0.05) 60%,
+      transparent
+    );
+}
+
+.milky-way::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(0.7px 0.7px at 7px 11px, rgb(255, 255, 255, 0.8), transparent),
+    radial-gradient(0.7px 0.7px at 29px 37px, rgb(230, 235, 255, 0.7), transparent),
+    radial-gradient(0.7px 0.7px at 47px 5px, rgb(255, 255, 255, 0.6), transparent),
+    radial-gradient(0.7px 0.7px at 53px 43px, rgb(255, 245, 235, 0.7), transparent),
+    radial-gradient(0.7px 0.7px at 19px 29px, rgb(255, 255, 255, 0.5), transparent),
+    radial-gradient(0.7px 0.7px at 37px 19px, rgb(225, 232, 255, 0.6), transparent);
+  background-size: 61px 53px;
+  mask-image: radial-gradient(closest-side, #000, rgb(0, 0, 0, 0.4) 55%, transparent);
 }
 
 /* Mobile: dvh already handles dynamic UI, no special adjustments needed */

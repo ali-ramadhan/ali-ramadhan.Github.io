@@ -184,6 +184,12 @@ function setupVideoSphere(sphereInit) {
   let startCaptionUpdates = null;
   let stopCaptionUpdates = null;
 
+  // Functions to pause/resume the video (will be set after video setup). A playing
+  // video keeps decoding frames and waking the main thread even while the sphere
+  // isn't being rendered, so it's paused whenever the sphere is off-screen.
+  let pauseVideo = null;
+  let resumeVideo = null;
+
   // Set up IntersectionObserver to pause rendering when off-screen
   const videoSphereContainer = document.getElementById("video-sphere-container");
   if (videoSphereContainer && "IntersectionObserver" in window) {
@@ -201,14 +207,20 @@ function setupVideoSphere(sphereInit) {
             if (startCaptionUpdates) {
               startCaptionUpdates();
             }
+            if (resumeVideo) {
+              resumeVideo();
+            }
           } else if (!isVisible && wasVisible) {
-            // Became hidden - cancel pending frame and stop caption updates
+            // Became hidden - cancel pending frame, stop caption updates and pause the video
             if (animationFrameId) {
               cancelAnimationFrame(animationFrameId);
               animationFrameId = null;
             }
             if (stopCaptionUpdates) {
               stopCaptionUpdates();
+            }
+            if (pauseVideo) {
+              pauseVideo();
             }
           }
         });
@@ -335,7 +347,11 @@ function setupVideoSphere(sphereInit) {
             isLoadingVideo = false;
           })
           .catch((error) => {
-            console.error("Video play failed:", error);
+            // An AbortError just means pause() interrupted it, e.g. because the
+            // sphere was scrolled off-screen before playback started
+            if (error.name !== "AbortError") {
+              console.error("Video play failed:", error);
+            }
             isLoadingVideo = false;
             // Don't destroy the sphere for play errors - they're often temporary
           });
@@ -420,6 +436,15 @@ function setupVideoSphere(sphereInit) {
 
     // Start caption updates (will be paused by IntersectionObserver when off-screen)
     startCaptionUpdates();
+
+    pauseVideo = function () {
+      video.pause();
+    };
+
+    resumeVideo = function () {
+      // If playback can't resume, the sphere just keeps showing the paused frame
+      video.play().catch(() => {});
+    };
 
     // Convert geographical (lat, lon) corresponds to (x, y, z) three.js coordinates on our sphere.
     function latlon2xyz(lat, lon) {

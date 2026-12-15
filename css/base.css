@@ -42,6 +42,9 @@ html[data-theme="light"] {
   --nebula-b: rgb(0, 170, 210, 0.12);
   --milky-way-opacity: 0.7;
   --aurora-opacity: 0.45;
+  --cumulus-top: #fff;
+  --cumulus-shade: #e0e8f1;
+  --cumulus-base: #c8d5e3;
 
   /* Layer overlap distances - use dvh (dynamic viewport height) for better mobile support */
   --space-overlap: 20dvh;
@@ -95,6 +98,9 @@ html[data-theme="dark"] {
   --nebula-b: rgb(0, 150, 200, 0.08);
   --milky-way-opacity: 1;
   --aurora-opacity: 1;
+  --cumulus-top: #5c6286;
+  --cumulus-shade: #474c70;
+  --cumulus-base: #393d5b;
 
   /* Layer overlap distances inherit from :root */
 }

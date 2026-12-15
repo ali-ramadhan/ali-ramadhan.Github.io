@@ -1,44 +1,86 @@
-/* Mountain Range Transition */
+/* Mountain Range Transition
+
+   Three ridges with aerial perspective: the farther a ridge, the more it takes on the
+   sky's color, the less contrast it has, and the higher its snowline appears. Each
+   ridge is a tileable silhouette mask (css/scenery/ridge-*.svg) over a themed color,
+   with shadowed faces (lit from the upper right, where the sun and moon are) and
+   snowcaps as masked pseudo-elements. Everything is static, so it rasterizes once. */
 .mountain-range {
   position: absolute;
   bottom: var(--atmosphere-overlap); /* Adjusted to match SVG shift with negative margins */
   left: 0;
   width: 100%;
-  height: 120px;
+  height: 200px;
   z-index: var(--z-mountains);
   overflow: hidden;
+  pointer-events: none;
 }
 
-/* The mountains SVG is an external document loaded via background-image, so it
-   can't see page custom properties — theming uses two pre-colored SVGs
-   cross-faded via stacked pseudo-elements (same idea as .land-river-svg). */
-.mountain-range::before,
-.mountain-range::after {
+.ridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  mask-repeat: repeat-x;
+  transition: background-color 0.5s ease;
+}
+
+.ridge::before,
+.ridge::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-repeat: repeat-x;
-  background-position: bottom;
-  background-size: 400px 120px;
-  transition: opacity 0.5s ease;
+  mask-repeat: repeat-x;
+  mask-position: inherit;
+  mask-size: inherit;
+  transition: background-color 0.5s ease;
 }
 
-.mountain-range::before {
-  background-image: url("/assets/images/backgrounds/mountains.svg");
-  opacity: 1;
+.ridge-far {
+  height: 200px;
+  mask-image: url("../scenery/ridge-far.svg");
+  mask-position: left bottom;
+  mask-size: 1000px 200px;
+
+  /* The snowline is just a color stop: only the highest peaks reach it */
+  background: linear-gradient(var(--ridge-far-snow) 30%, var(--ridge-far) 42%);
 }
 
-.mountain-range::after {
-  background-image: url("/assets/images/backgrounds/mountains-dark.svg");
-  opacity: 0;
+.ridge-mid {
+  height: 150px;
+  mask-image: url("../scenery/ridge-mid.svg");
+  mask-position: 230px bottom;
+  mask-size: 700px 150px;
+  background-color: var(--ridge-mid);
 }
 
-html[data-theme="dark"] .mountain-range::before {
-  opacity: 0;
+.ridge-mid::before {
+  mask-image: url("../scenery/ridge-mid-shade.svg");
+  background-color: var(--ridge-shade);
+  opacity: 0.55;
 }
 
-html[data-theme="dark"] .mountain-range::after {
-  opacity: 1;
+.ridge-mid::after {
+  mask-image: url("../scenery/ridge-mid-snow.svg");
+  background-color: var(--ridge-mid-snow);
+}
+
+.ridge-near {
+  height: 130px;
+  mask-image: url("../scenery/ridge-near.svg");
+  mask-position: 90px bottom;
+  mask-size: 720px 130px;
+  background-color: var(--ridge-near);
+}
+
+.ridge-near::before {
+  mask-image: url("../scenery/ridge-near-shade.svg");
+  background-color: var(--ridge-shade);
+}
+
+.ridge-near::after {
+  mask-image: url("../scenery/ridge-near-snow.svg");
+  background-color: var(--ridge-near-snow);
 }
 
 /* Land */

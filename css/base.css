@@ -42,6 +42,13 @@ html[data-theme="light"] {
   --nebula-b: rgb(0, 170, 210, 0.12);
   --milky-way-opacity: 0.7;
   --aurora-opacity: 0.45;
+  --ridge-far: #a9bcd2;
+  --ridge-far-snow: #eef3f8;
+  --ridge-mid: #908a9a;
+  --ridge-mid-snow: #e9eef4;
+  --ridge-near: #a0522d;
+  --ridge-near-snow: #fff;
+  --ridge-shade: rgb(45, 15, 0, 0.32);
   --cumulus-top: #fff;
   --cumulus-shade: #e0e8f1;
   --cumulus-base: #c8d5e3;
@@ -93,11 +100,18 @@ html[data-theme="dark"] {
   --star-color-3: #ddd;
   --body-bg: #000;
 
-  /* Scenery palette: night (full-strength aurora) */
+  /* Scenery palette: night (moonlit ridges, full-strength aurora) */
   --nebula-a: rgb(150, 90, 255, 0.1);
   --nebula-b: rgb(0, 150, 200, 0.08);
   --milky-way-opacity: 1;
   --aurora-opacity: 1;
+  --ridge-far: #2a3650;
+  --ridge-far-snow: #4f5b75;
+  --ridge-mid: #272c3e;
+  --ridge-mid-snow: #535a72;
+  --ridge-near: #4a3820;
+  --ridge-near-snow: #c9d0dc;
+  --ridge-shade: rgb(0, 0, 0, 0.35);
   --cumulus-top: #5c6286;
   --cumulus-shade: #474c70;
   --cumulus-base: #393d5b;

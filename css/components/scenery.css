@@ -1,0 +1,35 @@
+/* Shared rules for the decorative layer scenery.
+
+   Performance ground rules for everything marked .scenery:
+   - Animate only transform-type properties (translate/rotate/scale/transform) and
+     opacity, so the compositor can run them without main-thread style, layout or
+     paint work.
+   - Shapes are CSS gradients or small SVGs (masks and backgrounds) that rasterize
+     once; nothing animated uses filters, blend modes or box-shadow changes.
+   - js/modules/scenery.js tags .scenery elements that are scrolled out of view with
+     .is-offscreen, which pauses their animations below. This matters more than it
+     might seem: Chrome can't hand animations of elements far outside the viewport
+     to the compositor, so they'd otherwise tick on the main thread every frame. */
+
+.scenery.is-offscreen,
+.scenery.is-offscreen::before,
+.scenery.is-offscreen::after,
+.scenery.is-offscreen *,
+.scenery.is-offscreen *::before,
+.scenery.is-offscreen *::after {
+  animation-play-state: paused !important;
+}
+
+/* Reduced motion: freeze the scenery on its first frame rather than hiding it. The
+   things that fly across the sky (meteors, comets) start
+   after a delay, so they're never shown at all. */
+@media (prefers-reduced-motion: reduce) {
+  .scenery,
+  .scenery::before,
+  .scenery::after,
+  .scenery *,
+  .scenery *::before,
+  .scenery *::after {
+    animation-play-state: paused !important;
+  }
+}

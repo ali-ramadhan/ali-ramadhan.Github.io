@@ -103,42 +103,29 @@
   padding-bottom: 20svh;
 }
 
-/* External Land and River SVG */
-.land-river-svg {
+/* Land surface: one inline SVG (_includes/scenery/land-terrain.html) whose colors come
+   from theme variables, stretched over the whole layer. Forest on the left, desert
+   on the right, a meandering river down the middle and the coast at the bottom. */
+.land-terrain {
   position: absolute;
   top: 0; /* With negative margins, SVG should start at layer top */
   left: 0;
   width: 100%;
-  height: 100%;
+
+  /* Overlap the ocean layer by a hair: the layer usually ends on a fractional pixel,
+     and its antialiased bottom row would otherwise let the page background through
+     as a faint seam */
+  height: calc(100% + 2px);
   z-index: var(--z-terrain);
   pointer-events: none;
 }
 
-/* Theme-based SVG visibility - using opacity for Safari compatibility */
-.land-river-svg.dark-theme {
-  opacity: 0;
-  visibility: hidden;
+.land-terrain stop,
+.land-terrain path,
+.land-terrain ellipse {
   transition:
-    opacity 0.5s ease,
-    visibility 0.5s ease;
-}
-
-.land-river-svg.light-theme {
-  opacity: 1;
-  visibility: visible;
-  transition:
-    opacity 0.5s ease,
-    visibility 0.5s ease;
-}
-
-html[data-theme="dark"] .land-river-svg.light-theme {
-  opacity: 0;
-  visibility: hidden;
-}
-
-html[data-theme="dark"] .land-river-svg.dark-theme {
-  opacity: 1;
-  visibility: visible;
+    stop-color 0.5s ease,
+    fill 0.5s ease;
 }
 
 /* Forest Trees */

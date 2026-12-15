@@ -20,11 +20,38 @@
   animation-play-state: paused !important;
 }
 
-/* The page opens on the land layer, so most of the scenery starts far off-screen.
-   content-visibility lets the browser skip painting (and rasterizing) these
-   containers' contents until they come near the viewport, instead of doing it all
-   while the page is loading. They're all absolutely positioned with explicit sizes,
-   so skipping their contents can't shift the layout. */
+/* Drawing this much artwork for the first time keeps the GPU busy for a while (mostly
+   compiling shaders), so anything that isn't essential to the opening view waits
+   until the page has painted once. js/modules/scenery.js then adds .scenery-ready
+   to <html>. Without scripting nothing is held back. */
+@media (scripting: enabled) {
+  html:not(.scenery-ready)
+    :is(
+      .space-scenery,
+      .cirrus-clouds,
+      .altostratus-clouds,
+      .cumulus-clouds,
+      .storm,
+      .airplane,
+      .bird-flock,
+      .mountain-range,
+      .terrain-detail,
+      .coast,
+      .fireflies,
+      .ocean-rays,
+      .fish-school,
+      .abyss,
+      .fossil,
+      .amethyst,
+      .mantle
+    ) {
+    visibility: hidden;
+  }
+}
+
+/* After that, content-visibility lets the browser skip these containers' contents
+   while they're far from the viewport. They're all absolutely positioned with
+   explicit sizes, so skipping their contents can't shift the layout. */
 .space-scenery,
 .cirrus-clouds,
 .altostratus-clouds,

@@ -46,11 +46,10 @@ html[data-theme="light"] {
   --body-bg: #fff;
 
   /* Scenery palette for the decorative layer art. In the light theme it's daytime,
-     but outer space stays dark so the Milky Way and aurora are just dimmer. */
+     but outer space stays dark so the Milky Way is just dimmer. */
   --nebula-a: rgb(150, 90, 255, 0.16);
   --nebula-b: rgb(0, 170, 210, 0.12);
   --milky-way-opacity: 0.7;
-  --aurora-opacity: 0.45;
   --ridge-far: #a9bcd2;
   --ridge-far-snow: #eef3f8;
   --ridge-mid: #908a9a;
@@ -164,11 +163,10 @@ html[data-theme="dark"] {
   --star-color-3: #ddd;
   --body-bg: #000;
 
-  /* Scenery palette: night (moonlit ridges, full-strength aurora) */
+  /* Scenery palette: night */
   --nebula-a: rgb(150, 90, 255, 0.1);
   --nebula-b: rgb(0, 150, 200, 0.08);
   --milky-way-opacity: 1;
-  --aurora-opacity: 1;
   --ridge-far: #2a3650;
   --ridge-far-snow: #4f5b75;
   --ridge-mid: #272c3e;

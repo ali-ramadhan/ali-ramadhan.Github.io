@@ -1,18 +1,34 @@
-/* Distant thunderstorm - a cumulonimbus on the horizon behind the mountains, its
-   anvil sheared downwind and a rain shaft hanging below the base. At night lightning
-   flickers inside the cloud, lights up the sky around it, and occasionally strikes.
+/* Distant thunderstorm - a cumulonimbus drifting along the horizon behind the
+   mountains, its anvil sheared downwind and a rain shaft trailing from the base. At
+   night lightning flickers inside the cloud, lights up the sky around it, and
+   occasionally strikes.
 
    The cloud is a mask (css/scenery/storm-cloud.svg) over a themed gradient, with a
-   white/black alpha overlay (storm-shade.svg) shading the billows. Lightning only
-   animates opacity, and only in the dark theme. */
+   white/black alpha overlay (storm-shade.svg) shading the billows. The storm only
+   animates translate, and the lightning (dark theme only) opacity. */
 .storm {
   position: absolute;
-  left: 4%;
+  left: 0;
   bottom: calc(var(--atmosphere-overlap) + 40px);
   width: clamp(150px, 17vw, 260px);
   aspect-ratio: 400 / 420;
   z-index: var(--z-storm);
   pointer-events: none;
+
+  /* Drifts with the wind, toward the side its anvil points to. It's farther away than
+     the cumulus, so it looks slower. The delay starts it in view on the left. */
+  animation: storm-drift 180s linear -48s infinite;
+}
+
+/* The extra 40% on either side makes room for the glow around it at night */
+@keyframes storm-drift {
+  from {
+    translate: -140% 0;
+  }
+
+  to {
+    translate: calc(100vw + 40%) 0;
+  }
 }
 
 /* Sky glow around the storm when lightning flashes */

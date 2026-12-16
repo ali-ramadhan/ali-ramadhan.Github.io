@@ -22,9 +22,18 @@ html[data-theme="light"] {
     #b8d4f0 80%,
     #c8e6ff 100%
   );
-  --ocean-top-color: #4682b4; /* Steel blue - matches SVG ocean color */
-  --ocean-bg: linear-gradient(180deg, var(--ocean-top-color) 0%, #191970 100%);
-  --crust-top-color: #8b4513; /* Saddle brown - matches bathymetry SVG */
+  --ocean-top-color: #4682b4; /* Steel blue */
+  --ocean-bg: linear-gradient(
+    180deg,
+    var(--ocean-top-color) 0%,
+    #3a74a8 3%,
+    #2a5f95 12%,
+    #1d4a7d 30%,
+    #143765 55%,
+    #0d2650 78%,
+    #091c3c 100%
+  );
+  --crust-top-color: #8b4513; /* Saddle brown */
   --crust-bg: linear-gradient(180deg, var(--crust-top-color) 0%, #704214 50%, #5c4033 100%);
   --content-bg: rgb(255, 255, 255, 0.9);
   --content-text: #333;
@@ -36,6 +45,60 @@ html[data-theme="light"] {
   --star-color-3: #ddd;
   --body-bg: #fff;
 
+  /* Scenery palette for the decorative layer art. In the light theme it's daytime,
+     but outer space stays dark so the Milky Way is just dimmer. */
+  --nebula-a: rgb(150, 90, 255, 0.16);
+  --nebula-b: rgb(0, 170, 210, 0.12);
+  --milky-way-opacity: 0.7;
+  --ridge-far: #a9bcd2;
+  --ridge-far-snow: #eef3f8;
+  --ridge-mid: #908a9a;
+  --ridge-mid-snow: #e9eef4;
+  --ridge-near: #a0522d;
+  --ridge-near-snow: #fff;
+  --ridge-shade: rgb(45, 15, 0, 0.32);
+  --cumulus-top: #fff;
+  --cumulus-shade: #e0e8f1;
+  --cumulus-base: #c8d5e3;
+  --storm-top: #eff3f8;
+  --storm-mid: #e8edf4;
+  --storm-base: #8f9bb0;
+  --storm-rain: rgb(120, 135, 160, 0.4);
+  --storm-shade-opacity: 1;
+  --bird: #2f3640;
+  --forest-1: #228b22;
+  --forest-2: #32cd32;
+  --forest-3: #228b22;
+  --desert-1: #d2b48c;
+  --desert-2: #cd853f;
+  --desert-3: #a0522d;
+  --beach-1: #deb887;
+  --beach-2: #f4e4bc;
+  --river-1: #87ceeb;
+  --river-2: #4682b4;
+  --foam: rgb(255, 255, 255, 0.9);
+  --glint: #fff;
+  --ray: rgb(255, 255, 255, 0.11);
+  --fish: rgb(16, 45, 85, 0.5);
+  --marine-snow: rgb(255, 255, 255, 0.5);
+  --jelly-1: rgb(255, 200, 235, 0.8);
+  --jelly-2: rgb(200, 165, 255, 0.35);
+  --jelly-glow: transparent;
+  --seafloor-top: #7d6553;
+  --seafloor-mid: #7a4c2c;
+  --nodule: #2e2622;
+  --chimney: #3f3734;
+  --smoke: rgb(45, 38, 36, 0.75);
+  --vent-glow: rgb(255, 130, 50, 0.35);
+  --angler: #1c2230;
+  --fossil: rgb(35, 14, 0, 0.42);
+  --amethyst-opacity: 0.9;
+  --mantle-1: #8a2c12;
+  --mantle-2: #c2410c;
+  --mantle-3: #f97316;
+  --mantle-glow: rgb(255, 214, 120, 0.75);
+  --plume: rgb(255, 190, 80, 0.55);
+
   /* Layer overlap distances - use dvh (dynamic viewport height) for better mobile support */
   --space-overlap: 20dvh;
   --atmosphere-overlap: 15dvh;
@@ -45,12 +108,18 @@ html[data-theme="light"] {
   --z-meteors: 0;
   --z-celestial: 10;
   --z-video-sphere: 15;
+  --z-storm: 20;
   --z-cirrus-clouds: 21;
   --z-alto-clouds: 22;
   --z-cumulus-clouds: 23;
+  --z-birds: 24;
   --z-terrain: 30;
   --z-mountains: 31;
   --z-bathymetry: 32;
+  --z-surf: 33;
+  --z-sea-life: 34;
+  --z-land-life: 36;
+  --z-ocean-rays: 31;
   --z-content: 40;
   --z-theme-toggle: 1000;
   --z-floating-toc: 1002;
@@ -69,9 +138,17 @@ html[data-theme="dark"] {
     #1f2a3e 80%,
     #253040 100%
   );
-  --ocean-top-color: #0f2536; /* Dark ocean blue - matches SVG ocean color */
-  --ocean-bg: linear-gradient(180deg, var(--ocean-top-color) 0%, #0c1426 100%);
-  --crust-top-color: #3d2817; /* Dark brown - matches bathymetry SVG */
+  --ocean-top-color: #0f2536; /* Dark ocean blue */
+  --ocean-bg: linear-gradient(
+    180deg,
+    var(--ocean-top-color) 0%,
+    #0d2131 3%,
+    #0a1a29 12%,
+    #081521 35%,
+    #060f19 65%,
+    #040a12 100%
+  );
+  --crust-top-color: #3d2817; /* Dark brown */
   --crust-bg: linear-gradient(180deg, var(--crust-top-color) 0%, #5a2c0a 50%, #4a2c2a 100%);
   --content-bg: rgb(26, 26, 46, 0.9);
   --content-text: #e0e0e0;
@@ -82,6 +159,58 @@ html[data-theme="dark"] {
   --star-color-2: #eee;
   --star-color-3: #ddd;
   --body-bg: #000;
+
+  /* Scenery palette: night */
+  --nebula-a: rgb(150, 90, 255, 0.1);
+  --nebula-b: rgb(0, 150, 200, 0.08);
+  --milky-way-opacity: 1;
+  --ridge-far: #2a3650;
+  --ridge-far-snow: #4f5b75;
+  --ridge-mid: #272c3e;
+  --ridge-mid-snow: #535a72;
+  --ridge-near: #4a3820;
+  --ridge-near-snow: #c9d0dc;
+  --ridge-shade: rgb(0, 0, 0, 0.35);
+  --cumulus-top: #5c6286;
+  --cumulus-shade: #474c70;
+  --cumulus-base: #393d5b;
+  --storm-top: #434966;
+  --storm-mid: #363b58;
+  --storm-base: #1e2236;
+  --storm-rain: rgb(140, 150, 190, 0.25);
+  --storm-shade-opacity: 0.6;
+  --forest-1: #1a4a1a;
+  --forest-2: #0f3a0f;
+  --forest-3: #1a4a1a;
+  --desert-1: #4a3820;
+  --desert-2: #3a2810;
+  --desert-3: #2a1800;
+  --beach-1: #5d4e37;
+  --beach-2: #6b5b47;
+  --river-1: #2c5f75;
+  --river-2: #1a4960;
+  --foam: rgb(190, 210, 230, 0.45);
+  --glint: #cfe3ff;
+  --ray: rgb(180, 210, 255, 0.045);
+  --fish: rgb(150, 200, 240, 0.25);
+  --marine-snow: rgb(200, 220, 255, 0.4);
+  --jelly-1: rgb(160, 255, 235, 0.85);
+  --jelly-2: rgb(80, 160, 255, 0.4);
+  --jelly-glow: rgb(90, 255, 220, 0.22);
+  --seafloor-top: #2c241f;
+  --seafloor-mid: #33231a;
+  --nodule: #120f0d;
+  --chimney: #1d1917;
+  --smoke: rgb(20, 17, 16, 0.85);
+  --vent-glow: rgb(255, 110, 30, 0.6);
+  --angler: #05070b;
+  --fossil: rgb(0, 0, 0, 0.45);
+  --amethyst-opacity: 0.6;
+  --mantle-1: #4a1408;
+  --mantle-2: #8f2a0a;
+  --mantle-3: #e2560f;
+  --mantle-glow: rgb(255, 170, 60, 0.6);
+  --plume: rgb(255, 150, 50, 0.45);
 
   /* Layer overlap distances inherit from :root */
 }

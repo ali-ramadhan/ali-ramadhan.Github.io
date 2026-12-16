@@ -296,14 +296,24 @@
     top: -10px;
   }
 
-  /* Mountain range responsive adjustments */
+  /* Mountain range responsive adjustments: same ridges at 70% scale */
   .mountain-range {
-    height: 80px;
+    height: 140px;
   }
 
-  .mountain-range::before,
-  .mountain-range::after {
-    background-size: 300px 80px;
+  .ridge-far {
+    height: 140px;
+    mask-size: 700px 140px;
+  }
+
+  .ridge-mid {
+    height: 105px;
+    mask-size: 490px 105px;
+  }
+
+  .ridge-near {
+    height: 91px;
+    mask-size: 504px 91px;
   }
 
   .theme-toggle {

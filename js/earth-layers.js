@@ -6,6 +6,7 @@
 import { ThemeManager } from "./modules/theme.js";
 import { NavigationManager } from "./modules/navigation.js";
 import { SlideshowManager } from "./modules/slideshow.js";
+import { SceneryManager } from "./modules/scenery.js";
 
 class EarthLayersApp {
   constructor() {
@@ -35,6 +36,9 @@ class EarthLayersApp {
 
       // Initialize slideshow functionality
       this.managers.set("slideshow", new SlideshowManager());
+
+      // Pause decorative animations in layers that are scrolled out of view
+      this.managers.set("scenery", new SceneryManager());
     } catch (error) {
       console.error("Error initializing Earth Layers app:", error);
     }

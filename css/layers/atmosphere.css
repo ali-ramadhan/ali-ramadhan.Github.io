@@ -34,12 +34,17 @@
   z-index: var(--z-cirrus-clouds);
 }
 
+/* Cirrus are thin ice-crystal streaks, so every part fades out at both ends */
 .cirrus-cloud {
   position: absolute;
-  background: var(--cloud-color);
+  background: linear-gradient(90deg, transparent, var(--cloud-color) 20% 70%, transparent);
   border-radius: 100px;
-  opacity: 0.25;
-  transition: background-color 0.5s ease;
+  opacity: 0.32;
+}
+
+.cirrus-cloud::before,
+.cirrus-cloud::after {
+  background: linear-gradient(90deg, transparent, var(--cloud-color) 25% 75%, transparent);
 }
 
 .cirrus1 {
@@ -59,10 +64,8 @@
   left: 80px;
   width: 180px;
   height: 4px;
-  background: var(--cloud-color);
   border-radius: 100px;
   opacity: 0.7;
-  transition: background-color 0.5s ease;
 }
 
 .cirrus1::after {
@@ -72,10 +75,8 @@
   right: 50px;
   width: 120px;
   height: 3px;
-  background: var(--cloud-color);
   border-radius: 100px;
   opacity: 0.5;
-  transition: background-color 0.5s ease;
 }
 
 .cirrus2 {
@@ -95,10 +96,8 @@
   left: 60px;
   width: 140px;
   height: 3px;
-  background: var(--cloud-color);
   border-radius: 100px;
   opacity: 0.8;
-  transition: background-color 0.5s ease;
 }
 
 .cirrus3 {
@@ -118,10 +117,8 @@
   left: 40px;
   width: 100px;
   height: 2px;
-  background: var(--cloud-color);
   border-radius: 100px;
   opacity: 0.6;
-  transition: background-color 0.5s ease;
 }
 
 .cirrus4 {
@@ -141,10 +138,8 @@
   left: 70px;
   width: 160px;
   height: 4px;
-  background: var(--cloud-color);
   border-radius: 100px;
   opacity: 0.7;
-  transition: background-color 0.5s ease;
 }
 
 .cirrus5 {
@@ -164,10 +159,8 @@
   left: 50px;
   width: 130px;
   height: 3px;
-  background: var(--cloud-color);
   border-radius: 100px;
   opacity: 0.65;
-  transition: background-color 0.5s ease;
 }
 
 .cirrus6 {
@@ -187,10 +180,8 @@
   left: 60px;
   width: 150px;
   height: 3px;
-  background: var(--cloud-color);
   border-radius: 100px;
   opacity: 0.75;
-  transition: background-color 0.5s ease;
 }
 
 /* Altostratus Clouds (Mid Altitude - 30-40% from top) */
@@ -202,12 +193,15 @@
   z-index: var(--z-alto-clouds);
 }
 
+/* Altostratus are featureless gray sheets: soft edges, no outline */
 .altostratus-cloud {
   position: absolute;
-  background: var(--cloud-color);
-  border-radius: 200px;
-  opacity: 0.4;
-  transition: background-color 0.5s ease;
+  background: radial-gradient(closest-side, var(--cloud-color) 35%, transparent);
+  opacity: 0.55;
+}
+
+.altostratus-cloud::before {
+  background: radial-gradient(closest-side, var(--cloud-color) 30%, transparent);
 }
 
 .alto1 {
@@ -226,10 +220,8 @@
   left: 20%;
   width: 40%;
   height: 25px;
-  background: var(--cloud-color);
   border-radius: 200px;
   opacity: 0.6;
-  transition: background-color 0.5s ease;
 }
 
 .alto2 {
@@ -248,10 +240,8 @@
   left: 15%;
   width: 35%;
   height: 20px;
-  background: var(--cloud-color);
   border-radius: 200px;
   opacity: 0.7;
-  transition: background-color 0.5s ease;
 }
 
 .alto3 {
@@ -270,10 +260,8 @@
   left: 18%;
   width: 38%;
   height: 22px;
-  background: var(--cloud-color);
   border-radius: 200px;
   opacity: 0.65;
-  transition: background-color 0.5s ease;
 }
 
 .alto4 {
@@ -292,13 +280,11 @@
   left: 20%;
   width: 32%;
   height: 21px;
-  background: var(--cloud-color);
   border-radius: 200px;
   opacity: 0.68;
-  transition: background-color 0.5s ease;
 }
 
-/* Cumulus Clouds (Low Altitude - 50-70% from top) */
+/* Cumulus Clouds (Low Altitude - just above the mountain peaks) */
 .cumulus-clouds {
   position: absolute;
   width: 100%;
@@ -307,27 +293,27 @@
   z-index: var(--z-cumulus-clouds);
 }
 
+/* Fair-weather cumulus: billows lit from the upper right (where the sun is) over a
+   flatter, shaded base */
 .cumulus-cloud {
   position: absolute;
-  background: var(--cloud-color);
-  border-radius: 50px;
-  opacity: 0.75;
-  transition: background-color 0.5s ease;
+  background: linear-gradient(var(--cumulus-top) 35%, var(--cumulus-base));
+  border-radius: 50px 50px 18px 18px / 40px 40px 12px 12px;
+  opacity: 0.94;
 }
 
 .cumulus-cloud::before,
 .cumulus-cloud::after {
   content: "";
   position: absolute;
-  background: var(--cloud-color);
-  border-radius: 50px;
-  transition: background-color 0.5s ease;
+  background: radial-gradient(circle at 62% 32%, var(--cumulus-top) 40%, var(--cumulus-shade));
+  border-radius: 50%;
 }
 
 .cumulus1 {
   width: 120px;
   height: 50px;
-  top: 50%;
+  top: 36%;
   left: 0;
   animation: cumulus-travel 130s linear infinite;
   animation-delay: -20s;
@@ -350,7 +336,7 @@
 .cumulus2 {
   width: 100px;
   height: 45px;
-  top: 55%;
+  top: 40%;
   left: 0;
   animation: cumulus-travel 140s linear infinite;
   animation-delay: -60s;
@@ -373,7 +359,7 @@
 .cumulus3 {
   width: 90px;
   height: 40px;
-  top: 62%;
+  top: 43%;
   left: 0;
   animation: cumulus-travel 125s linear infinite;
   animation-delay: -90s;
@@ -396,7 +382,7 @@
 .cumulus4 {
   width: 80px;
   height: 35px;
-  top: 68%;
+  top: 46%;
   left: 0;
   animation: cumulus-travel 150s linear infinite;
   animation-delay: -120s;
@@ -419,7 +405,7 @@
 .cumulus5 {
   width: 110px;
   height: 48px;
-  top: 53%;
+  top: 38%;
   left: 0;
   animation: cumulus-travel 135s linear infinite;
   animation-delay: -45s;
@@ -442,7 +428,7 @@
 .cumulus6 {
   width: 95px;
   height: 42px;
-  top: 60%;
+  top: 41%;
   left: 0;
   animation: cumulus-travel 145s linear infinite;
   animation-delay: -75s;
@@ -465,7 +451,7 @@
 .cumulus7 {
   width: 85px;
   height: 38px;
-  top: 66%;
+  top: 45%;
   left: 0;
   animation: cumulus-travel 128s linear infinite;
   animation-delay: -105s;
@@ -485,20 +471,116 @@
   height: 28px;
 }
 
-/* Dark theme adjustments for new clouds - use CSS variable for consistency */
-html[data-theme="dark"] .cirrus-cloud,
-html[data-theme="dark"] .altostratus-cloud,
-html[data-theme="dark"] .cumulus-cloud {
-  background: var(--cloud-color);
+/* A loose V of birds gliding across the lower sky by day (they roost at night).
+   Each bird is a pair of curved strokes; flapping flips them between up (∩) and
+   down (∪) with a single scale animation per bird. */
+.bird-flock {
+  position: absolute;
+  top: calc(var(--space-overlap) + 41%);
+  left: 0;
+  width: 60px;
+  height: 40px;
+  z-index: var(--z-birds);
+  translate: 105vw 0;
+  animation: flock-flight 70s linear 6s infinite;
 }
 
-html[data-theme="dark"] .cirrus-cloud::before,
-html[data-theme="dark"] .cirrus-cloud::after,
-html[data-theme="dark"] .altostratus-cloud::before,
-html[data-theme="dark"] .altostratus-cloud::after,
-html[data-theme="dark"] .cumulus-cloud::before,
-html[data-theme="dark"] .cumulus-cloud::after {
-  background: var(--cloud-color);
+html[data-theme="dark"] .bird-flock {
+  display: none;
+}
+
+.bird {
+  position: absolute;
+  width: 14px;
+  height: 7px;
+  transform-origin: 50% 1px;
+  animation: flap 0.45s ease-in-out var(--flap-delay, 0s) infinite alternate;
+}
+
+.bird::before,
+.bird::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid var(--bird);
+  border-radius: 50% 50% 0 0;
+}
+
+.bird::before {
+  left: 0;
+}
+
+.bird::after {
+  right: 0;
+}
+
+.bird:nth-child(1) {
+  left: 0;
+  top: 16px;
+}
+
+.bird:nth-child(2) {
+  --flap-delay: -0.7s;
+
+  left: 15px;
+  top: 7px;
+}
+
+.bird:nth-child(3) {
+  --flap-delay: -1.3s;
+
+  left: 17px;
+  top: 26px;
+}
+
+.bird:nth-child(4) {
+  --flap-delay: -0.4s;
+
+  left: 31px;
+  top: 0;
+}
+
+.bird:nth-child(5) {
+  --flap-delay: -1.9s;
+
+  left: 34px;
+  top: 33px;
+}
+
+/* Gliding on a gently undulating path, climbing a little */
+@keyframes flock-flight {
+  0% {
+    translate: 105vw 0;
+  }
+
+  10% {
+    translate: 80vw -1.5dvh;
+  }
+
+  20% {
+    translate: 54vw -1dvh;
+  }
+
+  30% {
+    translate: 27vw -4dvh;
+  }
+
+  40%,
+  100% {
+    translate: -80px -7dvh;
+  }
+}
+
+@keyframes flap {
+  from {
+    scale: 1 1;
+  }
+
+  to {
+    scale: 0.9 -0.6;
+  }
 }
 
 /* Blog Post Listing Styles for Homepage */

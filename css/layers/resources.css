@@ -1,9 +1,23 @@
-/* Resources (formerly Crust) */
+/* Resources (formerly Crust) - the solid Earth, from sediments down to the mantle.
+
+   The layer's background stacks, top to bottom: sedimentary strata at the top
+   (css/scenery/strata.svg, tiled sideways; young flat beds over older tilted ones,
+   with the erosion surface between them forming an angular unconformity), a tiled
+   speckle of mineral grains, and the crust gradient. It's all static, so it paints
+   once. */
 #resources {
-  background: var(--crust-bg);
+  background:
+    url("../scenery/strata.svg") left top / 900px 620px repeat-x,
+    radial-gradient(1px 1px at 13px 17px, rgb(0, 0, 0, 0.3), transparent) 0 0 / 73px 61px,
+    radial-gradient(1.2px 1.2px at 47px 41px, rgb(255, 255, 255, 0.12), transparent) 0 0 / 73px 61px,
+    radial-gradient(1px 1px at 29px 23px, rgb(0, 0, 0, 0.25), transparent) 0 0 / 59px 67px,
+    radial-gradient(0.9px 0.9px at 7px 51px, rgb(255, 255, 255, 0.1), transparent) 0 0 / 59px 67px,
+    var(--crust-bg);
   transition: background 0.5s ease;
-  padding: 4rem 0;
   position: relative;
+
+  /* Room below the last box for the mantle */
+  padding: 4rem 0 calc(4rem + 30dvh);
 
   /* Layer sizing */
   min-height: 100dvh;
@@ -15,4 +29,115 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
+}
+
+/* Fossils in the sedimentary beds and amethyst crystals in a cavity deeper down,
+   placed in the margins beside the publications */
+.fossil {
+  position: absolute;
+  background: var(--fossil);
+  pointer-events: none;
+}
+
+.fossil-ammonite {
+  top: 150px;
+  left: 3%;
+  width: 84px;
+  height: 84px;
+  rotate: -12deg;
+  mask: url("../scenery/ammonite.svg") center / contain no-repeat;
+}
+
+.fossil-trilobite {
+  top: 300px;
+  right: 4%;
+  width: 50px;
+  height: 78px;
+  rotate: 18deg;
+  mask: url("../scenery/trilobite.svg") center / contain no-repeat;
+}
+
+.amethyst {
+  position: absolute;
+  top: 42%;
+  left: 2.5%;
+  width: 110px;
+  height: 98px;
+  background: url("../scenery/amethyst.svg") center / contain no-repeat;
+  opacity: var(--amethyst-opacity);
+  pointer-events: none;
+}
+
+/* The mantle at the very bottom of the page: hot, slowly convecting rock. Plumes of
+   hotter material rise and fade while the glow from below breathes. */
+.mantle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38dvh;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    transparent,
+    var(--mantle-1) 35%,
+    var(--mantle-2) 72%,
+    var(--mantle-3)
+  );
+}
+
+.mantle::after {
+  content: "";
+  position: absolute;
+  inset: 45% -10% -20%;
+  background: radial-gradient(closest-side, var(--mantle-glow), transparent);
+  animation: mantle-glow 7s ease-in-out infinite alternate;
+}
+
+.mantle span {
+  position: absolute;
+  left: var(--x);
+  bottom: -70px;
+  width: 180px;
+  height: 180px;
+  margin-left: -90px;
+  background: radial-gradient(closest-side, var(--plume), transparent);
+  opacity: 0;
+  animation: mantle-plume var(--t, 14s) ease-in-out var(--d, 0s) infinite;
+}
+
+@keyframes mantle-glow {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mantle-plume {
+  0% {
+    translate: 0 0;
+    scale: 0.6;
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    translate: var(--dx, 0) -22dvh;
+    scale: 1.4;
+    opacity: 0;
+  }
+}
+
+@media (width <= 900px) {
+  /* No margins beside the boxes to show these in */
+  .fossil,
+  .amethyst {
+    display: none;
+  }
 }

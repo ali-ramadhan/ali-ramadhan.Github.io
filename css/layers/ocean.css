@@ -1,4 +1,8 @@
-/* Ocean */
+/* Ocean
+
+   The background darkens through the ocean's depth zones: the sunlight zone at the
+   top (0-200 m), the twilight zone (200-1000 m), then the midnight zone and the
+   abyss. */
 #ocean {
   background: var(--ocean-bg);
   transition: background 0.5s ease;
@@ -17,46 +21,350 @@
   justify-content: flex-start;
 }
 
-/* Ocean content spacing */
+/* Ocean content spacing: leave room below the research box for the abyss */
 #ocean .content {
-  margin-bottom: 30dvh; /* Add space below content box above bathymetry - scales with viewport */
+  margin-bottom: 44dvh;
 }
 
-/* Ocean bathymetry SVG positioning */
-.ocean-bathymetry-svg {
+/* Sunlight zone: light shafts slanting down from the surface and fading with depth.
+   Deliberately static: they sit behind the research box, and anything moving there
+   would make the box's backdrop blur re-render every frame. */
+.ocean-rays {
   position: absolute;
-  bottom: 0; /* Align flush with ocean bottom for seamless transition */
+  top: 0;
   left: 0;
-  width: 100%;
-  height: 25dvh; /* Taller to ensure complete coverage */
+  right: 0;
+  height: 110vh;
+  z-index: var(--z-ocean-rays);
+  pointer-events: none;
+  background:
+    linear-gradient(100deg, transparent 6%, var(--ray) 8.5%, transparent 11%),
+    linear-gradient(97deg, transparent 19%, var(--ray) 20.5%, transparent 23%),
+    linear-gradient(103deg, transparent 33%, var(--ray) 36%, transparent 38%),
+    linear-gradient(99deg, transparent 52%, var(--ray) 54%, transparent 57%),
+    linear-gradient(102deg, transparent 68%, var(--ray) 71%, transparent 73%),
+    linear-gradient(98deg, transparent 83%, var(--ray) 85%, transparent 88%),
+    linear-gradient(var(--ray), transparent 30%);
+
+  /* Fade in below the layer's top edge so there's no seam with the land layer's
+     strip of sea, then fade out with depth */
+  mask-image: linear-gradient(transparent, #000 7%, #000 12%, transparent);
+}
+
+/* A school of fish in the shallows between the beach and the research box. The
+   school crosses as a group while each fish wiggles on its own. */
+.fish-school {
+  position: absolute;
+  top: -42px;
+  left: 0;
+  width: 80px;
+  height: 30px;
+  z-index: var(--z-sea-life);
+  pointer-events: none;
+  translate: -120px 0;
+  animation: school-swim 64s linear 4s infinite;
+}
+
+.fish {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 11px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--fish);
+  animation: fish-wiggle 1.4s ease-in-out var(--d, 0s) infinite alternate;
+}
+
+/* Tail fin */
+.fish::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -1px;
+  border-left: 5px solid var(--fish);
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+}
+
+@keyframes school-swim {
+  0% {
+    translate: -120px 0;
+  }
+
+  60%,
+  100% {
+    translate: calc(100vw + 40px) 6px;
+  }
+}
+
+@keyframes fish-wiggle {
+  from {
+    translate: 0 -1px;
+    rotate: -4deg;
+  }
+
+  to {
+    translate: 2px 1px;
+    rotate: 4deg;
+  }
+}
+
+/* The abyss below the research box: marine snow, a jellyfish and the seafloor */
+.abyss {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(44dvh + 4rem);
   z-index: var(--z-bathymetry);
-  pointer-events: none; /* Don't interfere with interactions */
-}
-
-/* Theme-based SVG visibility - using opacity for Safari compatibility */
-.dark-theme {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.5s ease, visibility 0.5s ease;
-}
-
-.light-theme {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.5s ease, visibility 0.5s ease;
-}
-
-html[data-theme="dark"] .light-theme {
-  opacity: 0;
-  visibility: hidden;
+  overflow: hidden;
   pointer-events: none;
 }
 
-html[data-theme="dark"] .dark-theme {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
+/* Marine snow: organic debris sinking from the sunlit water above. Two tiled layers
+   at different speeds, each looping by exactly one tile height. */
+.marine-snow {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent);
+}
+
+.marine-snow::before,
+.marine-snow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.marine-snow::before {
+  top: -120px;
+  background-image:
+    radial-gradient(1px 1px at 23px 17px, var(--marine-snow), transparent),
+    radial-gradient(1.2px 1.2px at 97px 61px, var(--marine-snow), transparent),
+    radial-gradient(1px 1px at 141px 103px, var(--marine-snow), transparent),
+    radial-gradient(0.8px 0.8px at 59px 89px, var(--marine-snow), transparent);
+  background-size: 160px 120px;
+  animation: marine-snow-a 18s linear infinite;
+}
+
+.marine-snow::after {
+  top: -170px;
+  background-image:
+    radial-gradient(1.5px 1.5px at 41px 33px, var(--marine-snow), transparent),
+    radial-gradient(1px 1px at 173px 121px, var(--marine-snow), transparent),
+    radial-gradient(1.3px 1.3px at 119px 151px, var(--marine-snow), transparent);
+  background-size: 230px 170px;
+  animation: marine-snow-b 30s linear infinite;
+}
+
+@keyframes marine-snow-a {
+  to {
+    translate: 0 120px;
+  }
+}
+
+@keyframes marine-snow-b {
+  to {
+    translate: 6px 170px;
+  }
+}
+
+/* A jellyfish pulsing its way through the water column: each contraction of the
+   bell pushes it up, then it slowly sinks. It glows at night. */
+.jellyfish {
+  position: absolute;
+  left: 71%;
+  bottom: 55%;
+  width: 30px;
+  height: 54px;
+  animation: jelly-swim 6s ease-in-out infinite;
+}
+
+.jellyfish::before {
+  content: "";
+  position: absolute;
+  inset: -14px -16px 10px;
+  background: radial-gradient(closest-side, var(--jelly-glow), transparent);
+}
+
+.jellyfish-body {
+  position: absolute;
+  inset: 0;
+  mask: url("../scenery/jellyfish.svg") center / 100% 100% no-repeat;
+  background: linear-gradient(var(--jelly-1) 20%, var(--jelly-2));
+  transform-origin: 50% 20%;
+  animation: jelly-pulse 6s ease-in-out infinite;
+}
+
+@keyframes jelly-swim {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  18% {
+    translate: 3px -18px;
+  }
+}
+
+@keyframes jelly-pulse {
+  0%,
+  40%,
+  100% {
+    scale: 1;
+  }
+
+  8% {
+    scale: 1.12 0.88;
+  }
+
+  20% {
+    scale: 0.95 1.05;
+  }
+}
+
+/* Seafloor. The art (_includes/scenery/seafloor.html) is drawn at an 8:1 aspect ratio
+   and kept at it, centered and clipped, so the overlays below can be positioned in %
+   and stay on their features; narrow screens see the vent in the middle. Beyond the
+   art's edges the abyssal plain continues as a plain gradient at the same level. */
+.seafloor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30dvh;
+  background: linear-gradient(
+    transparent 62%,
+    var(--seafloor-top) 62%,
+    var(--seafloor-mid) 75%,
+    var(--crust-top-color)
+  );
+}
+
+.seafloor-scene {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 8;
+  translate: -50% 0;
+}
+
+.seafloor-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.seafloor-art stop {
+  transition: stop-color 0.5s ease;
+}
+
+.seafloor-nodules {
+  fill: var(--nodule);
+}
+
+.seafloor-chimney {
+  fill: var(--chimney);
+}
+
+.seafloor-angler {
+  fill: var(--angler);
+}
+
+.seafloor-angler-rod {
+  stroke: var(--angler);
+  stroke-width: 1.2;
+}
+
+/* Hydrothermal vent ("black smoker"): mineral-laden water at ~350 °C billows out of
+   the chimney as dark smoke. Each puff rises, spreads and fades on a staggered loop. */
+.vent {
+  position: absolute;
+  left: 50%;
+  bottom: 87%;
+}
+
+/* Glow of the superheated vent fluid, only noticeable in the dark */
+.vent::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: -10px;
+  width: 28px;
+  height: 22px;
+  background: radial-gradient(closest-side, var(--vent-glow), transparent);
+  animation: vent-glow 2.6s ease-in-out infinite alternate;
+}
+
+.vent span {
+  position: absolute;
+  left: -8px;
+  top: -10px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--smoke), transparent);
+  opacity: 0;
+  animation: smoke-rise 6s ease-out var(--d, 0s) infinite;
+}
+
+@keyframes smoke-rise {
+  0% {
+    translate: 0 0;
+    scale: 0.5;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    translate: var(--drift, 16px) -120px;
+    scale: 3.4;
+    opacity: 0;
+  }
+}
+
+@keyframes vent-glow {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* The anglerfish's bioluminescent lure */
+.angler-lure {
+  position: absolute;
+  left: 36.91%;
+  bottom: 59.25%;
+  width: 5px;
+  height: 5px;
+  margin: 0 0 -2.5px -2.5px;
+  border-radius: 50%;
+  background: #d8fff6;
+  box-shadow: 0 0 8px 4px rgb(110, 255, 215, 0.5);
+  animation: lure-glow 3.4s ease-in-out infinite;
+}
+
+@keyframes lure-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+    scale: 0.8;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.15;
+  }
 }
 
 /* Mobile: dvh already handles dynamic UI, no special adjustments needed */

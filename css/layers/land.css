@@ -1,44 +1,86 @@
-/* Mountain Range Transition */
+/* Mountain Range Transition
+
+   Three ridges with aerial perspective: the farther a ridge, the more it takes on the
+   sky's color, the less contrast it has, and the higher its snowline appears. Each
+   ridge is a tileable silhouette mask (css/scenery/ridge-*.svg) over a themed color,
+   with shadowed faces (lit from the upper right, where the sun and moon are) and
+   snowcaps as masked pseudo-elements. Everything is static, so it rasterizes once. */
 .mountain-range {
   position: absolute;
   bottom: var(--atmosphere-overlap); /* Adjusted to match SVG shift with negative margins */
   left: 0;
   width: 100%;
-  height: 120px;
+  height: 200px;
   z-index: var(--z-mountains);
   overflow: hidden;
+  pointer-events: none;
 }
 
-/* The mountains SVG is an external document loaded via background-image, so it
-   can't see page custom properties — theming uses two pre-colored SVGs
-   cross-faded via stacked pseudo-elements (same idea as .land-river-svg). */
-.mountain-range::before,
-.mountain-range::after {
+.ridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  mask-repeat: repeat-x;
+  transition: background-color 0.5s ease;
+}
+
+.ridge::before,
+.ridge::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-repeat: repeat-x;
-  background-position: bottom;
-  background-size: 400px 120px;
-  transition: opacity 0.5s ease;
+  mask-repeat: repeat-x;
+  mask-position: inherit;
+  mask-size: inherit;
+  transition: background-color 0.5s ease;
 }
 
-.mountain-range::before {
-  background-image: url("/assets/images/backgrounds/mountains.svg");
-  opacity: 1;
+.ridge-far {
+  height: 200px;
+  mask-image: url("../scenery/ridge-far.svg");
+  mask-position: left bottom;
+  mask-size: 1000px 200px;
+
+  /* The snowline is just a color stop: only the highest peaks reach it */
+  background: linear-gradient(var(--ridge-far-snow) 30%, var(--ridge-far) 42%);
 }
 
-.mountain-range::after {
-  background-image: url("/assets/images/backgrounds/mountains-dark.svg");
-  opacity: 0;
+.ridge-mid {
+  height: 150px;
+  mask-image: url("../scenery/ridge-mid.svg");
+  mask-position: 230px bottom;
+  mask-size: 700px 150px;
+  background-color: var(--ridge-mid);
 }
 
-html[data-theme="dark"] .mountain-range::before {
-  opacity: 0;
+.ridge-mid::before {
+  mask-image: url("../scenery/ridge-mid-shade.svg");
+  background-color: var(--ridge-shade);
+  opacity: 0.55;
 }
 
-html[data-theme="dark"] .mountain-range::after {
-  opacity: 1;
+.ridge-mid::after {
+  mask-image: url("../scenery/ridge-mid-snow.svg");
+  background-color: var(--ridge-mid-snow);
+}
+
+.ridge-near {
+  height: 130px;
+  mask-image: url("../scenery/ridge-near.svg");
+  mask-position: 90px bottom;
+  mask-size: 720px 130px;
+  background-color: var(--ridge-near);
+}
+
+.ridge-near::before {
+  mask-image: url("../scenery/ridge-near-shade.svg");
+  background-color: var(--ridge-shade);
+}
+
+.ridge-near::after {
+  mask-image: url("../scenery/ridge-near-snow.svg");
+  background-color: var(--ridge-near-snow);
 }
 
 /* Land */
@@ -61,42 +103,177 @@ html[data-theme="dark"] .mountain-range::after {
   padding-bottom: 20svh;
 }
 
-/* External Land and River SVG */
-.land-river-svg {
+/* Land surface: one inline SVG (_includes/scenery/land-terrain.html) whose colors come
+   from theme variables, stretched over the whole layer. Forest on the left, desert
+   on the right, a meandering river down the middle and the coast at the bottom. */
+.land-terrain {
   position: absolute;
   top: 0; /* With negative margins, SVG should start at layer top */
   left: 0;
   width: 100%;
-  height: 100%;
+
+  /* Overlap the ocean layer by a hair: the layer usually ends on a fractional pixel,
+     and its antialiased bottom row would otherwise let the page background through
+     as a faint seam */
+  height: calc(100% + 2px);
   z-index: var(--z-terrain);
   pointer-events: none;
 }
 
-/* Theme-based SVG visibility - using opacity for Safari compatibility */
-.land-river-svg.dark-theme {
-  opacity: 0;
-  visibility: hidden;
+.land-terrain stop,
+.land-terrain path,
+.land-terrain ellipse {
   transition:
-    opacity 0.5s ease,
-    visibility 0.5s ease;
+    stop-color 0.5s ease,
+    fill 0.5s ease;
 }
 
-.land-river-svg.light-theme {
-  opacity: 1;
-  visibility: visible;
-  transition:
-    opacity 0.5s ease,
-    visibility 0.5s ease;
+/* The coast: the bottom 80/680 of the layer, which is exactly where the terrain's
+   coastline is (viewBox y 600-680), so anything sized to it stretches the same way */
+.coast {
+  position: absolute;
+  inset: calc(600 / 680 * 100%) 0 0;
+  z-index: var(--z-surf);
+  pointer-events: none;
 }
 
-html[data-theme="dark"] .land-river-svg.light-theme {
+/* Surf: two foam lines wash up the beach and back, out of phase. Each is a mask of the
+   coastline (css/scenery/surf.svg, viewBox y 600-680) stretched over the coast. */
+.surf {
+  position: absolute;
+  inset: 0;
+  mask: url("../scenery/surf.svg") 0 0 / 100% 100% no-repeat;
+  background: var(--foam);
+  animation: surf-wash 6s ease-in-out infinite;
+}
+
+.surf-outer {
+  inset: calc(9 / 80 * 100%) 0 calc(-9 / 80 * 100%);
+  animation-name: surf-wash-outer;
+  animation-delay: -3s;
+}
+
+@keyframes surf-wash {
+  0%,
+  100% {
+    translate: 0 3px;
+    opacity: 0.3;
+  }
+
+  50% {
+    translate: 0 -1px;
+    opacity: 1;
+  }
+}
+
+@keyframes surf-wash-outer {
+  0%,
+  100% {
+    translate: 0 2px;
+    opacity: 0.1;
+  }
+
+  50% {
+    translate: 0 -1px;
+    opacity: 0.55;
+  }
+}
+
+/* Sun (or moon) glinting off the water past the beach */
+.glints {
+  position: absolute;
+  inset: calc(52 / 80 * 100%) 0 0;
+}
+
+.glints span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 7px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--glint);
   opacity: 0;
-  visibility: hidden;
+  animation: glint var(--t, 3s) ease-in-out var(--d, 0s) infinite;
 }
 
-html[data-theme="dark"] .land-river-svg.dark-theme {
-  opacity: 1;
-  visibility: visible;
+@keyframes glint {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    scale: 0.4 1;
+  }
+
+  82% {
+    opacity: 0.9;
+    scale: 1;
+  }
+}
+
+/* Fireflies over the forest at night: each drifts on its own slow loop and blinks */
+.fireflies {
+  position: absolute;
+  top: 3%;
+  left: 0;
+  width: 14%;
+  height: 60%;
+  z-index: var(--z-land-life);
+  pointer-events: none;
+  display: none;
+}
+
+html[data-theme="dark"] .fireflies {
+  display: block;
+}
+
+.fireflies span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #eaff8a;
+  box-shadow: 0 0 8px 3px rgb(215, 255, 90, 0.45);
+  opacity: 0;
+  animation:
+    firefly-drift var(--t, 11s) ease-in-out var(--d, 0s) infinite alternate,
+    firefly-blink 3.7s ease-in-out var(--d, 0s) infinite;
+}
+
+@keyframes firefly-drift {
+  0% {
+    translate: 0 0;
+  }
+
+  33% {
+    translate: 14px -10px;
+  }
+
+  66% {
+    translate: -8px -22px;
+  }
+
+  100% {
+    translate: 10px -4px;
+  }
+}
+
+@keyframes firefly-blink {
+  0%,
+  45%,
+  100% {
+    opacity: 0;
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0.15;
+  }
 }
 
 /* Forest Trees */
@@ -261,6 +438,10 @@ html[data-theme="dark"] .social-icon[src*="wikipedia"] {
 @media (width <= 768px) {
   #land {
     align-items: flex-start;
+  }
+
+  html[data-theme="dark"] .fireflies {
+    display: none;
   }
 
   /* Add top spacing to content in land section for gap from mountains */

@@ -175,14 +175,15 @@ function setupVideoSphere(sphereInit) {
 
   window.addEventListener("resize", onWindowResize);
 
-  // Track visibility to pause rendering and intervals when off-screen
+  // Track visibility to pause rendering and the video when off-screen
   let isVisible = true;
-  let animationFrameId = null;
-  let captionIntervalId = null;
+  let renderFrameId = null;
 
-  // Functions to start/stop caption updates (will be set after video setup)
-  let startCaptionUpdates = null;
-  let stopCaptionUpdates = null;
+  // Functions to pause/resume the video (will be set after video setup). A playing
+  // video keeps decoding frames and waking the main thread even while the sphere
+  // isn't being rendered, so it's paused whenever the sphere is off-screen.
+  let pauseVideo = null;
+  let resumeVideo = null;
 
   // Set up IntersectionObserver to pause rendering when off-screen
   const videoSphereContainer = document.getElementById("video-sphere-container");
@@ -194,21 +195,16 @@ function setupVideoSphere(sphereInit) {
           isVisible = entry.isIntersecting;
 
           if (isVisible && !wasVisible) {
-            // Became visible - restart animation and caption updates
-            if (!animationFrameId) {
-              animate();
-            }
-            if (startCaptionUpdates) {
-              startCaptionUpdates();
+            // Became visible - redraw and resume the video
+            requestRender();
+            if (resumeVideo) {
+              resumeVideo();
             }
           } else if (!isVisible && wasVisible) {
-            // Became hidden - cancel pending frame and stop caption updates
-            if (animationFrameId) {
-              cancelAnimationFrame(animationFrameId);
-              animationFrameId = null;
-            }
-            if (stopCaptionUpdates) {
-              stopCaptionUpdates();
+            // Became hidden - cancel pending redraw and pause the video
+            cancelRender();
+            if (pauseVideo) {
+              pauseVideo();
             }
           }
         });
@@ -218,22 +214,34 @@ function setupVideoSphere(sphereInit) {
     observer.observe(videoSphereContainer);
   }
 
-  animate();
-
-  function animate() {
-    if (!isVisible) {
-      animationFrameId = null;
-      return;
-    }
-    animationFrameId = requestAnimationFrame(animate);
-    renderer.render(scene, camera);
+  // The sphere is only redrawn when it would look different: on a new video frame,
+  // while it's being dragged, or after a resize or a switch to another video.
+  function render() {
+    cancelRender(); // This covers any redraw that was still pending
+    if (isVisible) renderer.render(scene, camera);
   }
+
+  // Redraw on the next animation frame. Requests made before then share one redraw.
+  function requestRender() {
+    if (isVisible && renderFrameId === null) renderFrameId = requestAnimationFrame(render);
+  }
+
+  function cancelRender() {
+    if (renderFrameId !== null) {
+      cancelAnimationFrame(renderFrameId);
+      renderFrameId = null;
+    }
+  }
+
+  controls.addEventListener("change", requestRender);
+  requestRender();
 
   function onWindowResize() {
     camera.aspect = video_width / video_height;
     camera.updateProjectionMatrix();
 
     renderer.setSize(video_width, video_height);
+    requestRender(); // Resizing clears the canvas
   }
 
   /////
@@ -277,7 +285,10 @@ function setupVideoSphere(sphereInit) {
     });
 
     video.addEventListener("loadeddata", function () {
-      // Video loaded successfully
+      // Draw the first frame even while off-screen. The video only plays once the sphere
+      // is in view, so the sphere would otherwise still be black when scrolled to.
+      videoTex.needsUpdate = true;
+      renderer.render(scene, camera);
     });
 
     video.defaultPlaybackRate = 1.0;
@@ -286,6 +297,33 @@ function setupVideoSphere(sphereInit) {
     let videoTex = new THREE.VideoTexture(video);
     sphereMeshMaterial.map = videoTex;
     sphereMeshMaterial.needsUpdate = true;
+
+    // Update the sphere and the caption together, once per video frame. The video is
+    // paused while off-screen, so this stops then too.
+    let frameTimerId = null;
+
+    function showVideoFrame() {
+      updateVideoCaption();
+      render();
+    }
+
+    if ("requestVideoFrameCallback" in video) {
+      // Registered after VideoTexture's own callback, which marks the texture as
+      // needing an upload, so each redraw shows the frame that triggered it. Drawing
+      // right here rather than via requestRender matters: these callbacks already run
+      // just before the page is painted, and requesting an animation frame from one
+      // makes Chrome produce a second page frame for every video frame.
+      const onVideoFrame = () => {
+        showVideoFrame();
+        video.requestVideoFrameCallback(onVideoFrame);
+      };
+      video.requestVideoFrameCallback(onVideoFrame);
+    } else {
+      // Older browsers can't tell us when a frame is new, so go by the frame rate
+      frameTimerId = setInterval(() => {
+        if (!video.paused) showVideoFrame();
+      }, 1000 / videoFramerate);
+    }
 
     let tooltipMeshGroup = new THREE.Group();
 
@@ -335,7 +373,11 @@ function setupVideoSphere(sphereInit) {
             isLoadingVideo = false;
           })
           .catch((error) => {
-            console.error("Video play failed:", error);
+            // An AbortError just means pause() interrupted it, e.g. because the
+            // sphere was scrolled off-screen before playback started
+            if (error.name !== "AbortError") {
+              console.error("Video play failed:", error);
+            }
             isLoadingVideo = false;
             // Don't destroy the sphere for play errors - they're often temporary
           });
@@ -369,6 +411,7 @@ function setupVideoSphere(sphereInit) {
         }
 
         scene.add(tooltipMeshGroup);
+        showVideoFrame();
       } catch (error) {
         console.error("Error selecting video:", error);
         isLoadingVideo = false;
@@ -404,22 +447,14 @@ function setupVideoSphere(sphereInit) {
       videoCaption.textContent = `${dateFrame.toISOString().slice(0, -8)}Z`;
     }
 
-    // Set up controllable caption updates that pause when off-screen
-    startCaptionUpdates = function () {
-      if (!captionIntervalId) {
-        captionIntervalId = setInterval(updateVideoCaption, 1000 / videoFramerate);
-      }
+    pauseVideo = function () {
+      video.pause();
     };
 
-    stopCaptionUpdates = function () {
-      if (captionIntervalId) {
-        clearInterval(captionIntervalId);
-        captionIntervalId = null;
-      }
+    resumeVideo = function () {
+      // If playback can't resume, the sphere just keeps showing the paused frame
+      video.play().catch(() => {});
     };
-
-    // Start caption updates (will be paused by IntersectionObserver when off-screen)
-    startCaptionUpdates();
 
     // Convert geographical (lat, lon) corresponds to (x, y, z) three.js coordinates on our sphere.
     function latlon2xyz(lat, lon) {
@@ -494,14 +529,9 @@ function setupVideoSphere(sphereInit) {
     window.addEventListener("pagehide", (event) => {
       if (event.persisted) return;
 
-      if (animationFrameId) {
-        cancelAnimationFrame(animationFrameId);
-        animationFrameId = null;
-      }
-      if (captionIntervalId) {
-        clearInterval(captionIntervalId);
-        captionIntervalId = null;
-      }
+      isVisible = false; // Ignore any further redraw requests
+      cancelRender();
+      clearInterval(frameTimerId);
       disposeTooltipMeshes();
       sphere.dispose();
       sphereMeshMaterial.dispose();

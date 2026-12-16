@@ -285,7 +285,10 @@ function setupVideoSphere(sphereInit) {
     });
 
     video.addEventListener("loadeddata", function () {
-      // Video loaded successfully
+      // Draw the first frame even while off-screen. The video only plays once the sphere
+      // is in view, so the sphere would otherwise still be black when scrolled to.
+      videoTex.needsUpdate = true;
+      renderer.render(scene, camera);
     });
 
     video.defaultPlaybackRate = 1.0;

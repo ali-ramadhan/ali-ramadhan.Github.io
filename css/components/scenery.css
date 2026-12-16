@@ -32,7 +32,6 @@
       .altostratus-clouds,
       .cumulus-clouds,
       .storm,
-      .airplane,
       .bird-flock,
       .mountain-range,
       .terrain-detail,
@@ -65,7 +64,7 @@
 }
 
 /* Reduced motion: freeze the scenery on its first frame rather than hiding it. The
-   things that fly across the sky (meteors, comets, satellite, airplane, birds) start
+   things that fly across the sky (meteors, comets, satellite, birds) start
    after a delay, so they're never shown at all. */
 @media (prefers-reduced-motion: reduce) {
   .scenery,

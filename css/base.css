@@ -60,8 +60,8 @@ html[data-theme="light"] {
   --cumulus-top: #fff;
   --cumulus-shade: #e0e8f1;
   --cumulus-base: #c8d5e3;
-  --storm-top: #fff;
-  --storm-mid: #eef3f8;
+  --storm-top: #eff3f8;
+  --storm-mid: #e8edf4;
   --storm-base: #8f9bb0;
   --storm-rain: rgb(120, 135, 160, 0.4);
   --storm-shade-opacity: 1;
@@ -174,7 +174,7 @@ html[data-theme="dark"] {
   --cumulus-top: #5c6286;
   --cumulus-shade: #474c70;
   --cumulus-base: #393d5b;
-  --storm-top: #4a5070;
+  --storm-top: #434966;
   --storm-mid: #363b58;
   --storm-base: #1e2236;
   --storm-rain: rgb(140, 150, 190, 0.25);

@@ -1,11 +1,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import markdownIt from "markdown-it";
 import {
   formatCitep,
   formatCitet,
+  markdownItCitations,
   parseCitationKeys,
   splitCitations,
 } from "../config/citations.js";
+
+// The references the tests below cite, in test/fixtures/references.yaml. Pages name their
+// reference file relative to _data/references, hence the "../.."
+const referenceFile = "../../test/fixtures/references";
 
 test("parseCitationKeys splits keys on semicolons and takes a locator after the first comma", () => {
   assert.deepEqual(parseCitationKeys("freitag1973"), [{ key: "freitag1973", locator: "" }]);
@@ -70,4 +76,17 @@ test("formatCitep and formatCitet show the authors and year in author-year style
 
   assert.equal(formatCitep(undefined), "[Unknown]");
   assert.equal(formatCitet(undefined), "[Unknown]");
+});
+
+test("[[reference:key]] shows a reference in place and [[bibliography]] leaves it out", () => {
+  const md = markdownIt().use(markdownItCitations);
+  const html = md.render(
+    "[[reference:deacon1933]]\n\nSee @citet[deacon1933] and @citep[marshall2012].\n\n[[bibliography]]",
+    { referenceFile, page: { url: "/reference-marker-test/" } }
+  );
+
+  const ids = [...html.matchAll(/<div id="([^"]+)" class="reference">/g)].map((match) => match[1]);
+  assert.deepEqual(ids, ["deacon1933", "marshall2012"]);
+  assert.ok(html.indexOf('id="deacon1933"') < html.indexOf("See "));
+  assert.ok(!html.includes("[["));
 });

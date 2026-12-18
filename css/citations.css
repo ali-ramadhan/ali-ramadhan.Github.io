@@ -111,8 +111,29 @@ html[data-theme="dark"] .citation-tooltip::before {
   color: #333 !important;
 }
 
+/* A reference shown in the text with [[reference:key]] (see config/citations.js), in the
+   colors of a blockquote so the paper stands out from the words about it */
+.featured-reference {
+  margin: 2rem 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #3498db;
+  background: rgb(52, 152, 219, 0.1);
+}
+
+.featured-reference + .featured-reference {
+  margin-top: 0;
+}
+
+.featured-reference .reference {
+  margin-bottom: 0;
+}
+
 /* Dark mode support */
 html[data-theme="dark"] {
+  .featured-reference {
+    background: rgb(116, 185, 255, 0.1);
+  }
+
   .citation {
     color: #66b3ff;
     border-bottom-color: #66b3ff;

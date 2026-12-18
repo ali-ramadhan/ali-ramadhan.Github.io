@@ -1,0 +1,24 @@
+# The references that test/citations.test.js cites: copies of a few entries of the
+# classic papers post, so that the tests don't change when the post's references do
+
+deacon1933:
+  authors: "Deacon, G. E. R."
+  year: 1933
+  title: "A General Account of the Hydrology of the South Atlantic Ocean"
+  type: article
+  journal: "Discovery Reports"
+  volume: "7"
+  pages: "171–238, plates VIII–X"
+  pdf: "/assets/blog/classic-papers/Deacon (1933), A General Account of the Hydrology of the South Atlantic Ocean, Discovery Reports.pdf"
+  source: "https://archive.org/details/discovery-reports_1933_7/page/171/mode/1up"
+
+marshall2012:
+  authors: "Marshall, J., & Speer, K."
+  year: 2012
+  title: "Closure of the meridional overturning circulation through Southern Ocean upwelling"
+  type: article
+  journal: "Nature Geoscience"
+  volume: "5"
+  issue: "3"
+  pages: "171–180"
+  doi: "https://doi.org/10.1038/ngeo1391"

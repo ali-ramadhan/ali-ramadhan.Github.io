@@ -4,6 +4,10 @@
  * @citet[key] for textual ones like "Angell & Godwin (1977)". Both take several keys
  * separated by semicolons, each with an optional locator after a comma, e.g.
  * @citep[dagum2016; koshy2001, p. 86]
+ *
+ * Two markers, each on a line of its own, show the references themselves:
+ * [[reference:deacon1933]] shows one where it stands, e.g. above a few words about that
+ * paper, and [[bibliography]] lists the rest of the references cited on the page
  */
 
 import { readFileSync } from "fs";
@@ -264,8 +268,35 @@ export function markdownItCitations(md, options = {}) {
     return false;
   });
 
+  // Reference marker processing: swaps each [[reference:key]] paragraph for that
+  // reference, and notes its key so the bibliography below can leave it out
+  const referenceRegex = /^\[\[reference:([^\]]+)\]\]$/;
+
+  md.core.ruler.after("citations", "reference", function (state) {
+    const referenceFile = state.env.referenceFile || defaultOptions.defaultReferenceFile;
+
+    for (let i = 0; i < state.tokens.length; i++) {
+      if (state.tokens[i].type !== "paragraph_open") continue;
+
+      const match = referenceRegex.exec(state.tokens[i + 1].content.trim());
+      if (!match) continue;
+
+      const key = match[1].trim();
+      const ref = loadReferences(referenceFile)[key];
+      if (!ref) console.warn(`Reference key "${key}" not found in ${referenceFile}.yaml`);
+
+      const htmlToken = new state.Token("html_block", "", 0);
+      htmlToken.content = `<div class="featured-reference">\n${formatReference(ref, key)}\n</div>\n`;
+      htmlToken.level = state.tokens[i].level;
+      htmlToken.meta = { referenceKey: key };
+      state.tokens.splice(i, 3, htmlToken);
+    }
+
+    return false;
+  });
+
   // Bibliography marker processing
-  md.core.ruler.after("citations", "bibliography", function (state) {
+  md.core.ruler.after("reference", "bibliography", function (state) {
     const pageUrl = state.env.page?.url || "default";
 
     for (let i = 0; i < state.tokens.length; i++) {
@@ -292,7 +323,10 @@ export function markdownItCitations(md, options = {}) {
 
                 if (usedCitations && usedCitations.size > 0) {
                   const references = loadReferences(referenceFile);
-                  const sortedKeys = Array.from(usedCitations).sort();
+                  const shownKeys = new Set(state.tokens.map((t) => t.meta?.referenceKey));
+                  const sortedKeys = Array.from(usedCitations)
+                    .filter((key) => !shownKeys.has(key))
+                    .sort();
 
                   bibliography = '<div class="references">\n';
                   for (const key of sortedKeys) {

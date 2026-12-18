@@ -1,0 +1,89 @@
+---
+layout: "blog-post"
+title: "Classic and historical papers"
+description: "Cleaned up, searchable PDFs of classic papers that are hard to get a good copy of."
+date: 2026-12-17
+numberHeaders: false
+floating_toc: true
+referenceFile: "classic-papers"
+---
+
+[[toc]]
+
+Some classic scientific papers are surprisingly hard to get a good copy of. Sometimes they're buried in scans of entire volumes, stuck behind a paywall, or only around as a bad photocopy. I don't think they should be, so I'm sharing some here as cleaned up, searchable PDFs. The idea comes from Geoff Vallis's nice collection of [Classic GFD Papers](https://empslocal.ex.ac.uk/people/staff/gv219/classics.d/).
+
+## The Southern Ocean
+
+[[reference:deacon1933]]
+
+In the 1920s and 30s the [Discovery Investigations](https://en.wikipedia.org/wiki/Discovery_Investigations) sent some British research ships to the Southern Ocean to learn enough about whales to manage the whaling industry. They measured a lot of seawater along the way. [George Deacon](https://en.wikipedia.org/wiki/George_Deacon) signed up as a chemist in 1927 and made sense of it in three reports.
+
+The first report sorts the surface of the South Atlantic into four kinds of water (Antarctic, sub-Antarctic, sub-tropical, and tropical) and works out where each one comes from and where it goes. The border between the first two is usually very sharp. As one ship sailed south across it, the thermograph drew a sudden drop from 3.2 to −0.2 °C. Others had called this border the Meinardus Line or the Oceanic Polar Front. Deacon called it the [Antarctic Convergence](https://en.wikipedia.org/wiki/Antarctic_Convergence).
+
+::: figure centered width-50
+![Two thermograph traces, each with a sudden drop in sea surface temperature.](/assets/blog/classic-papers/deacon-1933-fig-10-thermographs.png)
+
+Sea surface temperature (in °C) recorded while crossing the Antarctic Convergence (left) and the subtropical convergence (right). Figure 10 of @citet[deacon1933].
+:::
+
+The Antarctic water sinks at the convergence and spreads north at depth. Deacon noticed that its oxygen and salinity go up and down along the way. Each cycle is a year's worth of water, so he could use their spacing to estimate that it takes about 4½ years to get from the Antarctic Convergence to the Equator.
+
+[[reference:deacon1937a]]
+
+In 1932 and 1933 the [_Discovery II_](https://en.wikipedia.org/wiki/RRS_Discovery_II) sailed all the way around Antarctica, doing the whole Indian and Pacific side of it in winter. This report uses those observations to describe the entire Southern Ocean with 19 sections of temperature, salinity, and oxygen. Deacon found the same overturning all the way around. Warm deep water flows south and climbs over the cold bottom water flowing north, and the place where it climbs steeply sets where the Antarctic Convergence is. The overturning cell that shows up in ocean models around here is now called the Deacon cell @citep[marshall2012].
+
+He also argued that the [bottom water](https://en.wikipedia.org/wiki/Antarctic_bottom_water) comes from the Weddell Sea, not from all around Antarctica like most people thought. We now know of a few more sources: the Ross Sea, the Adélie Coast, and Cape Darnley @citep[silvano2023]. His map of the bottom water is the last of 44 plates, which are why this PDF is 18 MB.
+
+::: figure centered width-50
+![Map of the Southern Ocean with the coldest bottom water in dark blue, spreading east from the Weddell Sea](/assets/blog/classic-papers/deacon-1937-plate-44-bottom-water.jpg)
+
+Potential temperature of the bottom water where the ocean is deeper than 4000 m. The coldest bottom water is in dark blue, spreading east from the Weddell Sea. Plate XLIV of @citet[deacon1937a].
+:::
+
+[[reference:deacon1937b]]
+
+This one is about a method that didn't quite work. If you know the density of the water then you can map the height of a pressure surface and read the currents off it, a bit like reading the wind off a weather map. Deacon made the first of these maps to go all the way around the Southern Ocean. They show the strong flow to the east, but not the flow to the north and south that he could see in the temperature and salinity. He concluded that the method "does not give a true picture of the currents" here. Then he printed the data from all 113 stations in the hope that "the problem would interest more skilful workers."[^pencil] We now know why: with no land in the way, the pressure can't be higher on one side of the Southern Ocean than the other all the way round, so the flow to the north and south isn't geostrophic. The westerly winds drive the surface water north, and the deep water comes south below the tops of the ridges and in eddies @citep[marshall2012].
+
+[^pencil]: At least one person took him up on it! The copy at Woods Hole has pencil notes next to the tables, signed "HS" and dated what looks like 1959. They're a reminder that Deacon's tables use a reference density of σ<sub>t</sub> = 28 instead of the usual salinity of 35 ‰, and what to add to the dynamic depth anomalies to convert them: 0.0240, 0.0477, 0.0715, 0.0953, and 0.1190 dynamic metres at 200, 400, 600, 800, and 1000 decibars. They could be [Henry Stommel's](https://en.wikipedia.org/wiki/Henry_Stommel) since he worked there at the time, but that's only a guess. They've been cleaned out of the PDF here but you can see them in [the scan](https://archive.org/details/discoveryreports15inst/page/145/mode/1up).
+
+::: figure centered width-50
+![Contour map around Antarctica with the contours bunched together in a ring](/assets/blog/classic-papers/deacon-1937-note-fig-1-dynamic-topography.png)
+
+Height of the sea surface relative to the 3000 decibar surface, in dynamic metres. Figure 1 of @citet[deacon1937b].
+:::
+
+## Time series
+
+[[reference:henderson1916]]
+
+"Graduation" is what actuaries called smoothing. The simplest way to smooth a time series is a moving average, but it flattens the peaks and fills in the troughs. In just six pages [Robert Henderson](https://en.wikipedia.org/wiki/Robert_Henderson_(mathematician)) works out the smoothest set of weights that leaves any cubic polynomial untouched, where smoothest means the smallest sum of squared third differences. For a window of $2n+1$ points the weights are
+
+```math
+V_x = (h + kx^2) \left[(n+1)^2 - x^2\right] \left[(n+2)^2 - x^2\right] \left[(n+3)^2 - x^2\right]
+```
+
+for $x$ from $-n$ to $n$, with $h$ and $k$ chosen so that cubics come out unchanged. People still use it over a century later. Henderson moving averages estimate the trend in the X-11 family of seasonal adjustment programs @citep[findley1998].
+
+## Coulomb explosion imaging
+
+[[reference:dalitz1953]]
+
+[[reference:dalitz1954]]
+
+By 1953 people had seen about fourteen τ-mesons[^tau] break up into three pions in photographic emulsions. To make sense of them [Richard Dalitz](https://en.wikipedia.org/wiki/Richard_Dalitz) drew an equilateral triangle and put a dot in it for every decay, so that the distance to each side is the energy of one of the pions. Every possible decay lands in the circle inside the triangle, and if nothing special is going on then the dots spread out evenly. So any clumping tells you something about the particle that broke up. His 13 decays didn't show any yet. He called it a phase space plot but now it's called a [Dalitz plot](https://en.wikipedia.org/wiki/Dalitz_plot).
+
+[^tau]: Not to be confused with the τ lepton, which wasn't found until 1975. The τ mesons in these papers turned out to just be positive kaons, K⁺.
+
+::: figure centered width-80
+![An equilateral triangle with a circle inside it, next to a wedge of the circle with 29 dots](/assets/blog/classic-papers/dalitz-1953-fig-1-and-1954-fig-4.png)
+
+Left: the original Dalitz plot, Figure 1 of @citet[dalitz1953]. Right: the 29 decays seen by 1954, Figure 4 of @citet[dalitz1954]. Swapping two pions mirrors a dot across an altitude, so when you can't tell them apart every decay can be folded into the wedge AOB. The dots are spread evenly, which fits a spin-0 τ.
+:::
+
+The second paper looks at decays where the charges of the pions were known. A few have a slow π⁻, which hints that the τ has even spin and odd parity. This was a problem because the θ-meson looked like the exact same particle, but it broke up into two pions, which a particle with even spin and odd parity can't do. This became the τ–θ puzzle. The way out was @citet[lee1956] asking whether the weak force conserves parity at all. It turns out it doesn't.
+
+Dalitz plots are useful for anything that breaks into three pieces. They can be used to see how [OCS](https://en.wikipedia.org/wiki/Carbonyl_sulfide) molecules fly apart after getting hit by a laser or an X-ray @citep[ramadhan2016].
+
+## References
+
+[[bibliography]]

@@ -4,6 +4,7 @@ import markdownIt from "markdown-it";
 import {
   formatCitep,
   formatCitet,
+  listedAuthors,
   markdownItCitations,
   parseCitationKeys,
   splitCitations,
@@ -89,4 +90,23 @@ test("[[reference:key]] shows a reference in place and [[bibliography]] leaves i
   assert.deepEqual(ids, ["deacon1933", "marshall2012"]);
   assert.ok(html.indexOf('id="deacon1933"') < html.indexOf("See "));
   assert.ok(!html.includes("[["));
+});
+
+test("a reference with more than 20 authors shows only the first one, and its citation says et al.", () => {
+  const md = markdownIt().use(markdownItCitations);
+  const html = md.render("See @citep[silvano2023].\n\n[[bibliography]]", {
+    referenceFile,
+    page: { url: "/long-author-list-test/" },
+  });
+
+  assert.match(html, /\(<a [^>]*>Silvano et al\., 2023<\/a>\)/);
+  assert.match(html, /<span class="ref-author-list">Silvano, A\., et al\. \(2023\)\.<\/span>/);
+  assert.ok(!html.includes("Purkey"));
+});
+
+test("listedAuthors keeps lists of up to 20 authors whole", () => {
+  const twenty = Array.from({ length: 20 }, (_, i) => `Author${i}, A.`).join(", ");
+  assert.equal(listedAuthors(twenty), twenty);
+  assert.equal(listedAuthors(`${twenty}, & Last, Z.`), "Author0, A., et al.");
+  assert.equal(listedAuthors("Koshy, T."), "Koshy, T.");
 });

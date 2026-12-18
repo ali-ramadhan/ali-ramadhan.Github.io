@@ -55,7 +55,7 @@ function formatReference(ref, key) {
   const title = ref.title || "Untitled";
 
   let formatted = `<div id="${key}" class="reference">
-    <span class="ref-author-list">${authors} (${year}).</span>
+    <span class="ref-author-list">${listedAuthors(authors)} (${year}).</span>
     <i>${title}</i>`;
 
   if (ref.type === "article" && ref.journal) {
@@ -138,18 +138,42 @@ export function splitCitations(text) {
 }
 
 /**
- * Surnames from an author list of "Surname, Initials" pairs separated by commas and an
- * optional "&", e.g. "Angell, I. O., & Godwin, H. J." gives ["Angell", "Godwin"]
+ * The pieces of an author list of "Surname, Initials" pairs separated by commas and an
+ * optional "&": "Angell, I. O., & Godwin, H. J." gives ["Angell", "I. O.", "Godwin", "H. J."]
  * @param {string} authors - Author list as written in the reference file
- * @returns {string[]} - Surnames in order
+ * @returns {string[]} - Surnames and initials, alternating
  */
-function surnames(authors) {
-  const parts = authors
+function authorParts(authors) {
+  return authors
     .replace(/&/g, ",")
     .split(",")
     .map((part) => part.trim())
     .filter(Boolean);
-  return parts.filter((_, i) => i % 2 === 0);
+}
+
+/**
+ * Surnames from an author list, e.g. "Angell, I. O., & Godwin, H. J." gives ["Angell", "Godwin"]
+ * @param {string} authors - Author list as written in the reference file
+ * @returns {string[]} - Surnames in order
+ */
+function surnames(authors) {
+  return authorParts(authors).filter((_, i) => i % 2 === 0);
+}
+
+// A reference entry lists up to this many authors. A longer list, like the 44 authors of a
+// community review, shows only the first one and "et al.", while the reference file keeps all.
+const MAX_LISTED_AUTHORS = 20;
+
+/**
+ * The authors as a reference entry shows them: all of them, or "Silvano, A., et al." for
+ * more than MAX_LISTED_AUTHORS
+ * @param {string} authors - Author list as written in the reference file
+ * @returns {string}
+ */
+export function listedAuthors(authors) {
+  const parts = authorParts(authors);
+  if (parts.length <= 2 * MAX_LISTED_AUTHORS) return authors;
+  return `${parts[0]}, ${parts[1]}, et al.`;
 }
 
 /**
@@ -233,7 +257,7 @@ export function markdownItCitations(md, options = {}) {
         const tooltipData = JSON.stringify({
           type: ref.type || "",
           title: ref.title,
-          authors: ref.authors,
+          authors: ref.authors && listedAuthors(ref.authors),
           year: ref.year,
           journal: ref.journal || ref.publisher || "",
           doi: ref.doi || ref.url || "",

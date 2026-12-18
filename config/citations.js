@@ -200,7 +200,6 @@ export function markdownItCitations(md, options = {}) {
   const defaultOptions = {
     defaultReferenceFile: "references",
     citationClass: "citation",
-    tooltipClass: "citation-tooltip",
     ...options,
   };
 
@@ -232,6 +231,7 @@ export function markdownItCitations(md, options = {}) {
 
         usedCitations.add(key);
         const tooltipData = JSON.stringify({
+          type: ref.type || "",
           title: ref.title,
           authors: ref.authors,
           year: ref.year,

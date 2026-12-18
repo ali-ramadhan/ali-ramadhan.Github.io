@@ -89,7 +89,13 @@ function formatReference(ref, key) {
   if (ref.doi) links.push(button(ref.doi, "doi"));
   if (ref.url) links.push(button(ref.url, "url"));
   if (ref.pdf) links.push(button(ref.pdf, "pdf"));
-  if (ref.source) links.push(button(ref.source, "source"));
+  if (ref.source) {
+    // One scan, or several named ones like {NOAA: url, "Woods Hole": url}, shown as "source: NOAA"
+    if (typeof ref.source === "string") links.push(button(ref.source, "source"));
+    else
+      for (const [name, href] of Object.entries(ref.source))
+        links.push(button(href, `source: ${name}`));
+  }
 
   if (links.length > 0) {
     formatted += ` ${links.join(" ")}`;

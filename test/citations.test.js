@@ -128,3 +128,18 @@ test("a reference's note on its PDF goes under it, in the text and in the biblio
   assert.match(notes[0], /erratum to Table IV issued in 1938/);
   assert.match(notes[1], /Woods Hole/);
 });
+
+test("a reference can link to several scans, each with its own button", () => {
+  const md = markdownIt().use(markdownItCitations);
+  const html = md.render("[[reference:deacon1937a]]\n\n[[reference:deacon1933]]", {
+    referenceFile,
+    page: { url: "/several-sources-test/" },
+  });
+
+  const buttons = [
+    ...html.matchAll(/<a href="([^"]+)" target="_blank" class="publication-button">([^<]+)<\/a>/g),
+  ];
+  const labels = buttons.map((match) => match[2]);
+  assert.deepEqual(labels, ["pdf", "source: NOAA", "source: Woods Hole", "pdf", "source"]);
+  assert.match(buttons[2][1], /discoveryreports15inst/);
+});

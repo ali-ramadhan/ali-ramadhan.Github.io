@@ -203,7 +203,6 @@ export function configureMarkdown(eleventyConfig) {
     mdLib.use(markdownItCitations, {
       defaultReferenceFile: "time-series-zoo",
       citationClass: "citation",
-      tooltipClass: "citation-tooltip",
     });
 
     // Footnotes plugin

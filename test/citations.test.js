@@ -1,11 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import markdownIt from "markdown-it";
 import {
   formatCitep,
   formatCitet,
+  listedAuthors,
+  markdownItCitations,
   parseCitationKeys,
   splitCitations,
 } from "../config/citations.js";
+
+// The references the tests below cite, in test/fixtures/references.yaml. Pages name their
+// reference file relative to _data/references, hence the "../.."
+const referenceFile = "../../test/fixtures/references";
 
 test("parseCitationKeys splits keys on semicolons and takes a locator after the first comma", () => {
   assert.deepEqual(parseCitationKeys("freitag1973"), [{ key: "freitag1973", locator: "" }]);
@@ -70,4 +77,69 @@ test("formatCitep and formatCitet show the authors and year in author-year style
 
   assert.equal(formatCitep(undefined), "[Unknown]");
   assert.equal(formatCitet(undefined), "[Unknown]");
+});
+
+test("[[reference:key]] shows a reference in place and [[bibliography]] leaves it out", () => {
+  const md = markdownIt().use(markdownItCitations);
+  const html = md.render(
+    "[[reference:deacon1933]]\n\nSee @citet[deacon1933] and @citep[marshall2012].\n\n[[bibliography]]",
+    { referenceFile, page: { url: "/reference-marker-test/" } }
+  );
+
+  const ids = [...html.matchAll(/<div id="([^"]+)" class="reference">/g)].map((match) => match[1]);
+  assert.deepEqual(ids, ["deacon1933", "marshall2012"]);
+  assert.ok(html.indexOf('id="deacon1933"') < html.indexOf("See "));
+  assert.ok(!html.includes("[["));
+});
+
+test("a reference with more than 20 authors shows only the first one, and its citation says et al.", () => {
+  const md = markdownIt().use(markdownItCitations);
+  const html = md.render("See @citep[silvano2023].\n\n[[bibliography]]", {
+    referenceFile,
+    page: { url: "/long-author-list-test/" },
+  });
+
+  assert.match(html, /\(<a [^>]*>Silvano et al\., 2023<\/a>\)/);
+  assert.match(html, /<span class="ref-author-list">Silvano, A\., et al\. \(2023\)\.<\/span>/);
+  assert.ok(!html.includes("Purkey"));
+});
+
+test("listedAuthors keeps lists of up to 20 authors whole", () => {
+  const twenty = Array.from({ length: 20 }, (_, i) => `Author${i}, A.`).join(", ");
+  assert.equal(listedAuthors(twenty), twenty);
+  assert.equal(listedAuthors(`${twenty}, & Last, Z.`), "Author0, A., et al.");
+  assert.equal(listedAuthors("Koshy, T."), "Koshy, T.");
+});
+
+test("a reference's note on its PDF goes under it, in the text and in the bibliography alike", () => {
+  const md = markdownIt().use(markdownItCitations);
+  const html = md.render(
+    "[[reference:deacon1937b]]\n\nSee @citep[deacon1937a].\n\n[[bibliography]]",
+    {
+      referenceFile,
+      page: { url: "/reference-note-test/" },
+    }
+  );
+
+  const notes = [...html.matchAll(/<div class="ref-note">([^<]+)<\/div>/g)].map(
+    (match) => match[1]
+  );
+  assert.equal(notes.length, 2);
+  assert.match(notes[0], /erratum to Table IV issued in 1938/);
+  assert.match(notes[1], /Woods Hole/);
+});
+
+test("a reference can link to several scans, each with its own button", () => {
+  const md = markdownIt().use(markdownItCitations);
+  const html = md.render("[[reference:deacon1937a]]\n\n[[reference:deacon1933]]", {
+    referenceFile,
+    page: { url: "/several-sources-test/" },
+  });
+
+  const buttons = [
+    ...html.matchAll(/<a href="([^"]+)" target="_blank" class="publication-button">([^<]+)<\/a>/g),
+  ];
+  const labels = buttons.map((match) => match[2]);
+  assert.deepEqual(labels, ["pdf", "source: NOAA", "source: Woods Hole", "pdf", "source"]);
+  assert.match(buttons[2][1], /discoveryreports15inst/);
 });

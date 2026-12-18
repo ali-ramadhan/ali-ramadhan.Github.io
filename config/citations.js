@@ -4,6 +4,10 @@
  * @citet[key] for textual ones like "Angell & Godwin (1977)". Both take several keys
  * separated by semicolons, each with an optional locator after a comma, e.g.
  * @citep[dagum2016; koshy2001, p. 86]
+ *
+ * Two markers, each on a line of its own, show the references themselves:
+ * [[reference:deacon1933]] shows one where it stands, e.g. above a few words about that
+ * paper, and [[bibliography]] lists the rest of the references cited on the page
  */
 
 import { readFileSync } from "fs";
@@ -51,7 +55,7 @@ function formatReference(ref, key) {
   const title = ref.title || "Untitled";
 
   let formatted = `<div id="${key}" class="reference">
-    <span class="ref-author-list">${authors} (${year}).</span>
+    <span class="ref-author-list">${listedAuthors(authors)} (${year}).</span>
     <i>${title}</i>`;
 
   if (ref.type === "article" && ref.journal) {
@@ -85,11 +89,20 @@ function formatReference(ref, key) {
   if (ref.doi) links.push(button(ref.doi, "doi"));
   if (ref.url) links.push(button(ref.url, "url"));
   if (ref.pdf) links.push(button(ref.pdf, "pdf"));
-  if (ref.source) links.push(button(ref.source, "source"));
+  if (ref.source) {
+    // One scan, or several named ones like {NOAA: url, "Woods Hole": url}, shown as "source: NOAA"
+    if (typeof ref.source === "string") links.push(button(ref.source, "source"));
+    else
+      for (const [name, href] of Object.entries(ref.source))
+        links.push(button(href, `source: ${name}`));
+  }
 
   if (links.length > 0) {
     formatted += ` ${links.join(" ")}`;
   }
+
+  // Anything worth knowing about the PDF itself, such as pages taken from two scans
+  if (ref.note) formatted += `\n    <div class="ref-note">${ref.note}</div>`;
 
   formatted += "\n</div>";
   return formatted;
@@ -134,18 +147,42 @@ export function splitCitations(text) {
 }
 
 /**
- * Surnames from an author list of "Surname, Initials" pairs separated by commas and an
- * optional "&", e.g. "Angell, I. O., & Godwin, H. J." gives ["Angell", "Godwin"]
+ * The pieces of an author list of "Surname, Initials" pairs separated by commas and an
+ * optional "&": "Angell, I. O., & Godwin, H. J." gives ["Angell", "I. O.", "Godwin", "H. J."]
  * @param {string} authors - Author list as written in the reference file
- * @returns {string[]} - Surnames in order
+ * @returns {string[]} - Surnames and initials, alternating
  */
-function surnames(authors) {
-  const parts = authors
+function authorParts(authors) {
+  return authors
     .replace(/&/g, ",")
     .split(",")
     .map((part) => part.trim())
     .filter(Boolean);
-  return parts.filter((_, i) => i % 2 === 0);
+}
+
+/**
+ * Surnames from an author list, e.g. "Angell, I. O., & Godwin, H. J." gives ["Angell", "Godwin"]
+ * @param {string} authors - Author list as written in the reference file
+ * @returns {string[]} - Surnames in order
+ */
+function surnames(authors) {
+  return authorParts(authors).filter((_, i) => i % 2 === 0);
+}
+
+// A reference entry lists up to this many authors. A longer list, like the 44 authors of a
+// community review, shows only the first one and "et al.", while the reference file keeps all.
+const MAX_LISTED_AUTHORS = 20;
+
+/**
+ * The authors as a reference entry shows them: all of them, or "Silvano, A., et al." for
+ * more than MAX_LISTED_AUTHORS
+ * @param {string} authors - Author list as written in the reference file
+ * @returns {string}
+ */
+export function listedAuthors(authors) {
+  const parts = authorParts(authors);
+  if (parts.length <= 2 * MAX_LISTED_AUTHORS) return authors;
+  return `${parts[0]}, ${parts[1]}, et al.`;
 }
 
 /**
@@ -196,7 +233,6 @@ export function markdownItCitations(md, options = {}) {
   const defaultOptions = {
     defaultReferenceFile: "references",
     citationClass: "citation",
-    tooltipClass: "citation-tooltip",
     ...options,
   };
 
@@ -228,8 +264,9 @@ export function markdownItCitations(md, options = {}) {
 
         usedCitations.add(key);
         const tooltipData = JSON.stringify({
+          type: ref.type || "",
           title: ref.title,
-          authors: ref.authors,
+          authors: ref.authors && listedAuthors(ref.authors),
           year: ref.year,
           journal: ref.journal || ref.publisher || "",
           doi: ref.doi || ref.url || "",
@@ -264,8 +301,35 @@ export function markdownItCitations(md, options = {}) {
     return false;
   });
 
+  // Reference marker processing: swaps each [[reference:key]] paragraph for that
+  // reference, and notes its key so the bibliography below can leave it out
+  const referenceRegex = /^\[\[reference:([^\]]+)\]\]$/;
+
+  md.core.ruler.after("citations", "reference", function (state) {
+    const referenceFile = state.env.referenceFile || defaultOptions.defaultReferenceFile;
+
+    for (let i = 0; i < state.tokens.length; i++) {
+      if (state.tokens[i].type !== "paragraph_open") continue;
+
+      const match = referenceRegex.exec(state.tokens[i + 1].content.trim());
+      if (!match) continue;
+
+      const key = match[1].trim();
+      const ref = loadReferences(referenceFile)[key];
+      if (!ref) console.warn(`Reference key "${key}" not found in ${referenceFile}.yaml`);
+
+      const htmlToken = new state.Token("html_block", "", 0);
+      htmlToken.content = `<div class="featured-reference">\n${formatReference(ref, key)}\n</div>\n`;
+      htmlToken.level = state.tokens[i].level;
+      htmlToken.meta = { referenceKey: key };
+      state.tokens.splice(i, 3, htmlToken);
+    }
+
+    return false;
+  });
+
   // Bibliography marker processing
-  md.core.ruler.after("citations", "bibliography", function (state) {
+  md.core.ruler.after("reference", "bibliography", function (state) {
     const pageUrl = state.env.page?.url || "default";
 
     for (let i = 0; i < state.tokens.length; i++) {
@@ -292,7 +356,10 @@ export function markdownItCitations(md, options = {}) {
 
                 if (usedCitations && usedCitations.size > 0) {
                   const references = loadReferences(referenceFile);
-                  const sortedKeys = Array.from(usedCitations).sort();
+                  const shownKeys = new Set(state.tokens.map((t) => t.meta?.referenceKey));
+                  const sortedKeys = Array.from(usedCitations)
+                    .filter((key) => !shownKeys.has(key))
+                    .sort();
 
                   bibliography = '<div class="references">\n';
                   for (const key of sortedKeys) {

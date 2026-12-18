@@ -12,6 +12,30 @@ deacon1933:
   pdf: "/assets/blog/classic-papers/Deacon (1933), A General Account of the Hydrology of the South Atlantic Ocean, Discovery Reports.pdf"
   source: "https://archive.org/details/discovery-reports_1933_7/page/171/mode/1up"
 
+deacon1937a:
+  authors: "Deacon, G. E. R."
+  year: "1937a"
+  title: "The Hydrology of the Southern Ocean"
+  type: article
+  journal: "Discovery Reports"
+  volume: "15"
+  pages: "1–124, plates I–XLIV"
+  pdf: "/assets/blog/classic-papers/Deacon (1937), The Hydrology of the Southern Ocean, Discovery Reports.pdf"
+  source: "https://archive.org/details/discovery-reports_1937_15/page/n11/mode/1up"
+  note: "Combines two library scans: most pages from NOAA's copy, and a dozen, mostly maps, from Woods Hole's."
+
+deacon1937b:
+  authors: "Deacon, G. E. R."
+  year: "1937b"
+  title: "Note on the Dynamics of the Southern Ocean"
+  type: article
+  journal: "Discovery Reports"
+  volume: "15"
+  pages: "125–152"
+  pdf: "/assets/blog/classic-papers/Deacon (1937), Note on the Dynamics of the Southern Ocean, Discovery Reports.pdf"
+  source: "https://archive.org/details/discovery-reports_1937_15/page/n223/mode/1up"
+  note: "Combines two library scans, and adds the erratum to Table IV issued in 1938, pasted onto p. 152 of the Woods Hole copy."
+
 marshall2012:
   authors: "Marshall, J., & Speer, K."
   year: 2012

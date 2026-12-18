@@ -164,6 +164,14 @@
   color: #333 !important;
 }
 
+/* A note on how the PDF was made, under the reference */
+.reference .ref-note {
+  margin-top: 0.3rem;
+  font-size: 0.85em;
+  line-height: 1.5;
+  color: #666 !important;
+}
+
 /* A reference shown in the text with [[reference:key]] (see config/citations.js), in the
    colors of a blockquote so the paper stands out from the words about it */
 .featured-reference {
@@ -254,5 +262,9 @@ html[data-theme="dark"] {
 
   .reference b {
     color: #e5e7eb !important;
+  }
+
+  .reference .ref-note {
+    color: #a0a0a0 !important;
   }
 }

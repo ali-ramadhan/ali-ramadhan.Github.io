@@ -95,6 +95,9 @@ function formatReference(ref, key) {
     formatted += ` ${links.join(" ")}`;
   }
 
+  // Anything worth knowing about the PDF itself, such as pages taken from two scans
+  if (ref.note) formatted += `\n    <div class="ref-note">${ref.note}</div>`;
+
   formatted += "\n</div>";
   return formatted;
 }

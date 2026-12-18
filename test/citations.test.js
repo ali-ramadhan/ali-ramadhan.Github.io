@@ -110,3 +110,21 @@ test("listedAuthors keeps lists of up to 20 authors whole", () => {
   assert.equal(listedAuthors(`${twenty}, & Last, Z.`), "Author0, A., et al.");
   assert.equal(listedAuthors("Koshy, T."), "Koshy, T.");
 });
+
+test("a reference's note on its PDF goes under it, in the text and in the bibliography alike", () => {
+  const md = markdownIt().use(markdownItCitations);
+  const html = md.render(
+    "[[reference:deacon1937b]]\n\nSee @citep[deacon1937a].\n\n[[bibliography]]",
+    {
+      referenceFile,
+      page: { url: "/reference-note-test/" },
+    }
+  );
+
+  const notes = [...html.matchAll(/<div class="ref-note">([^<]+)<\/div>/g)].map(
+    (match) => match[1]
+  );
+  assert.equal(notes.length, 2);
+  assert.match(notes[0], /erratum to Table IV issued in 1938/);
+  assert.match(notes[1], /Woods Hole/);
+});

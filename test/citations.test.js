@@ -143,3 +143,13 @@ test("a reference can link to several scans, each with its own button", () => {
   assert.deepEqual(labels, ["pdf", "source: NOAA", "source: Woods Hole", "pdf", "source"]);
   assert.match(buttons[2][1], /discoveryreports15inst/);
 });
+
+test("a title that ends in a full stop is not followed by a second one", () => {
+  const md = markdownIt().use(markdownItCitations);
+  const html = md.render("[[reference:scott1927]]", {
+    referenceFile,
+    page: { url: "/title-full-stop-test/" },
+  });
+
+  assert.match(html, /Seventeenth Century B\.C<\/i>\. <i>The British Museum Quarterly<\/i>/);
+});

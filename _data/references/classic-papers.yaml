@@ -61,6 +61,29 @@ deacon1937b:
     Woods Hole: "https://archive.org/details/discoveryreports15inst/page/n229/mode/1up"
   note: "Combines two library scans, and adds the erratum to Table IV issued in 1938, pasted onto p. 152 of the Woods Hole copy."
 
+flather1976:
+  authors: "Flather, R. A."
+  year: 1976
+  title: "A Tidal Model of the North-West European Continental Shelf"
+  type: article
+  journal: "Mémoires de la Société Royale des Sciences de Liège, 6e série"
+  volume: "10"
+  pages: "141–164"
+  pdf: "/assets/blog/classic-papers/Flather (1976), A Tidal Model of the North-West European Continental Shelf, Mémoires de la Société Royale des Sciences de Liège.pdf"
+  note: "Restored from a damaged scan: blotted letters reopened, figure pages sharpened from 144 dpi, and a few fraction bars and symbols lost on pp. 142–143 put back."
+
+glanville1927:
+  authors: "Glanville, S. R. K."
+  year: 1927
+  title: "The Mathematical Leather Roll in the British Museum"
+  type: article
+  journal: "The Journal of Egyptian Archaeology"
+  volume: "13"
+  issue: "3/4"
+  pages: "232–239, plates LVIII–LXII"
+  doi: "https://doi.org/10.1177/030751332701300139"
+  pdf: "/assets/blog/classic-papers/Glanville (1927), The Mathematical Leather Roll in the British Museum, The Journal of Egyptian Archaeology.pdf"
+
 henderson1916:
   authors: "Henderson, R."
   year: 1916
@@ -71,6 +94,30 @@ henderson1916:
   pages: "43–48"
   pdf: "/assets/blog/classic-papers/Henderson (1916), Note on Graduation by Adjusted Average, Transactions of the Actuarial Society of America.pdf"
   source: "https://archive.org/details/transactions17actuuoft/page/43/mode/1up"
+
+scott1927:
+  authors: "Scott, A., & Hall, H. R."
+  year: 1927
+  title: "Laboratory Notes: Egyptian Leather Roll of the Seventeenth Century B.C."
+  type: article
+  journal: "The British Museum Quarterly"
+  volume: "2"
+  issue: "2"
+  pages: "56–57, plate XXXIV"
+  doi: "https://doi.org/10.2307/4420849"
+  pdf: "/assets/blog/classic-papers/Scott & Hall (1927), Laboratory Notes - Egyptian Leather Roll of the Seventeenth Century B.C., The British Museum Quarterly.pdf"
+  source: "https://archive.org/details/britishmuseumqua00brit_0/page/n103/mode/1up"
+
+carter2007:
+  authors: "Carter, G. S., & Merrifield, M. A."
+  year: 2007
+  title: "Open boundary conditions for regional tidal simulations"
+  type: article
+  journal: "Ocean Modelling"
+  volume: "18"
+  issue: "3–4"
+  pages: "194–209"
+  doi: "https://doi.org/10.1016/j.ocemod.2007.04.003"
 
 findley1998:
   authors: "Findley, D. F., Monsell, B. C., Bell, W. R., Otto, M. C., & Chen, B.-C."
@@ -116,6 +163,15 @@ ramadhan2016:
   pages: "215602"
   doi: "https://doi.org/10.1088/0953-4075/49/21/215602"
   pdf: "/assets/documents/papers/Ramadhan et al, 2016, Journal of Physics B Atomic, Molecular and Optical Physics, Ultrafast molecular dynamics of dissociative ionization in OCS probed by soft x-ray synchrotron.pdf"
+
+ramadhan2017:
+  authors: "Ramadhan, A."
+  year: 2017
+  title: "Molecular movies and geometry reconstruction using Coulomb explosion imaging"
+  type: report
+  series: "MSc thesis"
+  institution: "University of Waterloo"
+  url: "https://hdl.handle.net/10012/12190"
 
 silvano2023:
   authors: "Silvano, A., Purkey, S., Gordon, A. L., Castagno, P., Stewart, A. L., Rintoul, S. R., Foppert, A., Gunn, K. L., Herraiz-Borreguero, L., Aoki, S., Nakayama, Y., Naveira Garabato, A. C., Spingys, C., Akhoudas, C. H., Sallée, J.-B., de Lavergne, C., Abrahamsen, E. P., Meijers, A. J. S., Meredith, M. P., Zhou, S., Tamura, T., Yamazaki, K., Ohshima, K. I., Falco, P., Budillon, G., Hattermann, T., Janout, M. A., Llanillo, P., Bowen, M. M., Darelius, E., Østerhus, S., Nicholls, K. W., Stevens, C., Fernandez, D., Cimoli, L., Jacobs, S. S., Morrison, A. K., Hogg, A. M., Haumann, F. A., Mashayek, A., Wang, Z., Kerr, R., Williams, G. D., & Lee, W. S."

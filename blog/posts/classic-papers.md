@@ -52,6 +52,28 @@ This one is about a method that didn't quite work. If you know the density of th
 Height of the sea surface relative to the 3000 decibar surface, in dynamic metres. Figure 1 of @citet[deacon1937b].
 :::
 
+## Ocean modelling
+
+[[reference:flather1976]]
+
+If you've run a regional ocean model you've probably used a Flather boundary condition. The original paper has been cited over 1,000 times but I couldn't find a copy of it online anywhere, probably because it's in an obscure volume of conference proceedings, so here it is.
+
+A regional ocean model's domain ends in open water, where it has to let the tide in and its own waves out. In a hydrostatic model, surface waves travel at $c = \sqrt{gh}$ in water of depth $h$ where $g$ is the gravitational acceleration, and move the whole column together. So Flather's condition sets $U_n$, the depth-averaged current normal to the boundary (positive outward):
+
+```math
+U_n = \hat{U}_n + \frac{c}{h} \left( \zeta - \hat{\zeta} \right)
+```
+
+Here $\zeta$ is the sea surface height and the hats mark what you prescribe, like the tide. If the heights match you get the prescribed current. Any mismatch gets the current of an outgoing wave of that height, so it leaves instead of bouncing back @citep[carter2007].
+
+Flather wanted to forecast storm surges in the North Sea. In shallow water they interact with the tides, so the model had to get those right first. Prescribing just the height of the Atlantic tide gave unrealistically large currents, probably from small errors in it. The real currents were largely unknown, so Flather started with $\hat{U}_n = 0$ and fed the model's own currents back in until they settled.
+
+::: figure centered width-50
+![Map of the seas around the British Isles divided into a grid of boxes, with a staircase edge through the Atlantic from Brittany to Norway](/assets/blog/classic-papers/flather-1976-fig-1-grid.png)
+
+The model's grid. Thick edges are coast, and the thin staircase from Brittany to Norway is the main open boundary. Dashed lines are 100 fathoms (183 m) deep. Figure 1 of @citet[flather1976].
+:::
+
 ## Time series
 
 [[reference:henderson1916]]
@@ -83,6 +105,26 @@ Left: the original Dalitz plot, Figure 1 of @citet[dalitz1953]. Right: the 29 de
 The second paper looks at decays where the charges of the pions were known. A few have a slow π⁻, which hints that the τ has even spin and odd parity. This was a problem because the θ-meson looked like the exact same particle, but it broke up into two pions, which a particle with even spin and odd parity can't do. This became the τ–θ puzzle. The way out was @citet[lee1956] asking whether the weak force conserves parity at all. It turns out it doesn't.
 
 Dalitz plots are useful for anything that breaks into three pieces. They can be used to see how [OCS](https://en.wikipedia.org/wiki/Carbonyl_sulfide) molecules fly apart after getting hit by a laser or an X-ray @citep[ramadhan2016].
+
+## Ancient mathematics
+
+[[reference:scott1927]]
+
+[[reference:glanville1927]]
+
+The [Egyptian Mathematical Leather Roll](https://en.wikipedia.org/wiki/Egyptian_Mathematical_Leather_Roll) came to the British Museum in 1864 along with the [Rhind Mathematical Papyrus](https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus), then sat rolled up for over 60 years because the leather was too brittle to unroll. In 1927 the museum's chemist [Alexander Scott](https://en.wikipedia.org/wiki/Alexander_Scott_(chemist)) brushed it with celluloid dissolved in amyl acetate and acetone, then stuck it to a strip of muslin with a stronger solution, which shrank as it dried and pulled the roll open in one piece. The first paper is his two-page account of it.
+
+::: figure centered width-50
+![A crumpled roll of leather next to a ruler, and the same roll flattened out with four columns of writing on it](/assets/blog/classic-papers/scott-1927-plate-34-before-and-after.jpg)
+
+The leather roll before and after it was unrolled. Plate XXXIV of @citet[scott1927].
+:::
+
+People had hoped for an explanation of the hard parts of the Rhind Papyrus. Instead, what they got was 26 sums of unit fractions, like 1/10 + 1/40 = 1/8, written out twice. In the second paper [Stephen Glanville](https://en.wikipedia.org/wiki/Stephen_Glanville) transcribes and translates all of it, mistakes included. Apparently the scribe copied the errors in the first copy into the second. He argues that it's a reference table copied out of a textbook, "a handy table for popular use."
+
+In my MSc thesis I called the roll perhaps the first complete lookup table,[^sumerian] before using one to work out the shapes of molecules @citep[ramadhan2017, p. 42].
+
+[^sumerian]: There are older tables though, like a [Sumerian one of squares](https://www.historyofinformation.com/detail.php?id=1359) from around 2600 BC.
 
 ## References
 

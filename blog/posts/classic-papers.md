@@ -100,7 +100,9 @@ The leather roll before and after it was unrolled. Plate XXXIV of @citet[scott19
 
 People had hoped for an explanation of the hard parts of the Rhind Papyrus. Instead, what they got was 26 sums of unit fractions, like 1/10 + 1/40 = 1/8, written out twice. In the second paper [Stephen Glanville](https://en.wikipedia.org/wiki/Stephen_Glanville) transcribes and translates all of it, mistakes included. Apparently the scribe copied the errors in the first copy into the second. He argues that it's a reference table copied out of a textbook, "a handy table for popular use."
 
-In my MSc thesis I called the roll perhaps the first complete lookup table, before using one to work out the shapes of molecules @citep[ramadhan2017, p. 42].
+In my MSc thesis I called the roll perhaps the first complete lookup table,[^sumerian] before using one to work out the shapes of molecules @citep[ramadhan2017, p. 42].
+
+[^sumerian]: There are older tables though, like a [Sumerian one of squares](https://www.historyofinformation.com/detail.php?id=1359) from around 2600 BC.
 
 ## References
 

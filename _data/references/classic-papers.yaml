@@ -61,6 +61,17 @@ deacon1937b:
     Woods Hole: "https://archive.org/details/discoveryreports15inst/page/n229/mode/1up"
   note: "Combines two library scans, and adds the erratum to Table IV issued in 1938, pasted onto p. 152 of the Woods Hole copy."
 
+flather1976:
+  authors: "Flather, R. A."
+  year: 1976
+  title: "A Tidal Model of the North-West European Continental Shelf"
+  type: article
+  journal: "Mémoires de la Société Royale des Sciences de Liège, 6e série"
+  volume: "10"
+  pages: "141–164"
+  pdf: "/assets/blog/classic-papers/Flather (1976), A Tidal Model of the North-West European Continental Shelf, Mémoires de la Société Royale des Sciences de Liège.pdf"
+  note: "Restored from a damaged scan: blotted letters reopened, figure pages sharpened from 144 dpi, and a few fraction bars and symbols lost on pp. 142–143 put back."
+
 glanville1927:
   authors: "Glanville, S. R. K."
   year: 1927
@@ -96,6 +107,17 @@ scott1927:
   doi: "https://doi.org/10.2307/4420849"
   pdf: "/assets/blog/classic-papers/Scott & Hall (1927), Laboratory Notes - Egyptian Leather Roll of the Seventeenth Century B.C., The British Museum Quarterly.pdf"
   source: "https://archive.org/details/britishmuseumqua00brit_0/page/n103/mode/1up"
+
+carter2007:
+  authors: "Carter, G. S., & Merrifield, M. A."
+  year: 2007
+  title: "Open boundary conditions for regional tidal simulations"
+  type: article
+  journal: "Ocean Modelling"
+  volume: "18"
+  issue: "3–4"
+  pages: "194–209"
+  doi: "https://doi.org/10.1016/j.ocemod.2007.04.003"
 
 findley1998:
   authors: "Findley, D. F., Monsell, B. C., Bell, W. R., Otto, M. C., & Chen, B.-C."

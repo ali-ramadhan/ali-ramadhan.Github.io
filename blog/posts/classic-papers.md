@@ -52,6 +52,28 @@ This one is about a method that didn't quite work. If you know the density of th
 Height of the sea surface relative to the 3000 decibar surface, in dynamic metres. Figure 1 of @citet[deacon1937b].
 :::
 
+## Ocean modelling
+
+[[reference:flather1976]]
+
+If you've run a regional ocean model you've probably used a Flather boundary condition. The original paper has been cited over 1,000 times but I couldn't find a copy of it online anywhere, probably because it's in an obscure volume of conference proceedings, so here it is.
+
+A regional ocean model's domain ends in open water, where it has to let the tide in and its own waves out. In a hydrostatic model, surface waves travel at $c = \sqrt{gh}$ in water of depth $h$ where $g$ is the gravitational acceleration, and move the whole column together. So Flather's condition sets $U_n$, the depth-averaged current normal to the boundary (positive outward):
+
+```math
+U_n = \hat{U}_n + \frac{c}{h} \left( \zeta - \hat{\zeta} \right)
+```
+
+Here $\zeta$ is the sea surface height and the hats mark what you prescribe, like the tide. If the heights match you get the prescribed current. Any mismatch gets the current of an outgoing wave of that height, so it leaves instead of bouncing back @citep[carter2007].
+
+Flather wanted to forecast storm surges in the North Sea. In shallow water they interact with the tides, so the model had to get those right first. Prescribing just the height of the Atlantic tide gave unrealistically large currents, probably from small errors in it. The real currents were largely unknown, so Flather started with $\hat{U}_n = 0$ and fed the model's own currents back in until they settled.
+
+::: figure centered width-50
+![Map of the seas around the British Isles divided into a grid of boxes, with a staircase edge through the Atlantic from Brittany to Norway](/assets/blog/classic-papers/flather-1976-fig-1-grid.png)
+
+The model's grid. Thick edges are coast, and the thin staircase from Brittany to Norway is the main open boundary. Dashed lines are 100 fathoms (183 m) deep. Figure 1 of @citet[flather1976].
+:::
+
 ## Time series
 
 [[reference:henderson1916]]

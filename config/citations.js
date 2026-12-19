@@ -52,7 +52,8 @@ function formatReference(ref, key) {
 
   const authors = ref.authors || "Unknown Author";
   const year = ref.year || "Unknown Year";
-  const title = ref.title || "Untitled";
+  // A title that ends in a full stop of its own ("... Century B.C.") shares it with the one that follows
+  const title = (ref.title || "Untitled").replace(/\.$/, "");
 
   let formatted = `<div id="${key}" class="reference">
     <span class="ref-author-list">${listedAuthors(authors)} (${year}).</span>

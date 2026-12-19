@@ -84,6 +84,24 @@ The second paper looks at decays where the charges of the pions were known. A fe
 
 Dalitz plots are useful for anything that breaks into three pieces. They can be used to see how [OCS](https://en.wikipedia.org/wiki/Carbonyl_sulfide) molecules fly apart after getting hit by a laser or an X-ray @citep[ramadhan2016].
 
+## Ancient mathematics
+
+[[reference:scott1927]]
+
+[[reference:glanville1927]]
+
+The [Egyptian Mathematical Leather Roll](https://en.wikipedia.org/wiki/Egyptian_Mathematical_Leather_Roll) came to the British Museum in 1864 along with the [Rhind Mathematical Papyrus](https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus), then sat rolled up for over 60 years because the leather was too brittle to unroll. In 1927 the museum's chemist [Alexander Scott](https://en.wikipedia.org/wiki/Alexander_Scott_(chemist)) brushed it with celluloid dissolved in amyl acetate and acetone, then stuck it to a strip of muslin with a stronger solution, which shrank as it dried and pulled the roll open in one piece. The first paper is his two-page account of it.
+
+::: figure centered width-50
+![A crumpled roll of leather next to a ruler, and the same roll flattened out with four columns of writing on it](/assets/blog/classic-papers/scott-1927-plate-34-before-and-after.jpg)
+
+The leather roll before and after it was unrolled. Plate XXXIV of @citet[scott1927].
+:::
+
+People had hoped for an explanation of the hard parts of the Rhind Papyrus. Instead, what they got was 26 sums of unit fractions, like 1/10 + 1/40 = 1/8, written out twice. In the second paper [Stephen Glanville](https://en.wikipedia.org/wiki/Stephen_Glanville) transcribes and translates all of it, mistakes included. Apparently the scribe copied the errors in the first copy into the second. He argues that it's a reference table copied out of a textbook, "a handy table for popular use."
+
+In my MSc thesis I called the roll perhaps the first complete lookup table, before using one to work out the shapes of molecules @citep[ramadhan2017, p. 42].
+
 ## References
 
 [[bibliography]]

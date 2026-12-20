@@ -98,6 +98,28 @@ Interest on loans to stockbrokers in New York (thin), smoothed with a 12-month m
 
 He warns that the ends of a smoothed curve can't be trusted. If they could "we should have the philosopher's stone which turns all things to gold." The first appendix also has his quick way of finding seasonal fluctuations: subtract a 12-month moving average, then average what's left for each month. That's still taught as classical decomposition.
 
+## Propagation of errors
+
+[[reference:birge1939]]
+
+[[reference:ku1966]]
+
+If you've ever written a lab report you've probably used the formula for the [propagation of errors](https://en.wikipedia.org/wiki/Propagation_of_uncertainty). If you calculate $f$ from measurements of $x$ and $y$ then its error is
+
+```math
+\sigma_f^2 = \left( \frac{\partial f}{\partial x} \right)^2 \sigma_x^2 + \left( \frac{\partial f}{\partial y} \right)^2 \sigma_y^2
+```
+
+but only if the errors in $x$ and $y$ are independent, which is easy to get wrong. [Raymond Birge's](https://en.wikipedia.org/wiki/Raymond_Thayer_Birge) simplest example is doubling a measurement. Treat $2x$ as the sum of two separate measurements and you get an error that's $\sqrt{2}$ times too small. Even he slipped up: a footnote admits that the error he'd published for one of the physical constants was itself wrong.
+
+Ku opens 27 years later with Birge's complaint that people "frequently use the theory incorrectly" and says it "still sounds fitting today." People kept asking the National Bureau of Standards (now [NIST](https://en.wikipedia.org/wiki/National_Institute_of_Standards_and_Technology)) about it, so this was their answer. It adds the extra term you need when the errors are correlated, and a table of ready-made formulas.
+
+::: figure centered width-80
+![Table of fourteen functions of two measured averages, each with a formula for its variance and some with an extra term for correlated errors](/assets/blog/classic-papers/ku-1966-table-1-formulas.png)
+
+The variance of some common functions $\hat{w}$ of the averages $\bar{x}$ and $\bar{y}$, given their standard errors $s$. Table 1 of @citet[ku1966].
+:::
+
 ## Coulomb explosion imaging
 
 [[reference:dalitz1953]]

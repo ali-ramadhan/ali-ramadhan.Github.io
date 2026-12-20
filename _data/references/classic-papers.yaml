@@ -95,6 +95,17 @@ henderson1916:
   pdf: "/assets/blog/classic-papers/Henderson (1916), Note on Graduation by Adjusted Average, Transactions of the Actuarial Society of America.pdf"
   source: "https://archive.org/details/transactions17actuuoft/page/43/mode/1up"
 
+macaulay1931:
+  authors: "Macaulay, F. R."
+  year: 1931
+  title: "The Smoothing of Time Series"
+  type: book
+  publisher: "National Bureau of Economic Research"
+  pdf: "/assets/blog/classic-papers/Macaulay (1931), The Smoothing of Time Series, National Bureau of Economic Research.pdf"
+  source:
+    NBER: "https://www.nber.org/books-and-chapters/smoothing-time-series"
+  note: "Made from NBER's photocopy, so some letters are broken."
+
 scott1927:
   authors: "Scott, A., & Hall, H. R."
   year: 1927

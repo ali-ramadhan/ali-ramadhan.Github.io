@@ -86,6 +86,18 @@ V_x = (h + kx^2) \left[(n+1)^2 - x^2\right] \left[(n+2)^2 - x^2\right] \left[(n+
 
 for $x$ from $-n$ to $n$, with $h$ and $k$ chosen so that cubics come out unchanged. People still use it over a century later. Henderson moving averages estimate the trend in the X-11 family of seasonal adjustment programs @citep[findley1998].
 
+[[reference:macaulay1931]]
+
+[Frederick Macaulay](https://en.wikipedia.org/wiki/Frederick_Macaulay) is better known for [bond duration](https://en.wikipedia.org/wiki/Duration_(finance)), but to study interest rates he first had to smooth them, and what he learned grew into this "little book". His favourite set of weights is 43 months long. It follows the peaks and troughs that a 12-month moving average flattens, but it's made out of simple moving totals, so it "can easily be followed by any computer" (a person, back then).
+
+::: figure centered width-80
+![A jagged line of monthly interest rates from 1886 to 1893, with a smooth solid curve and a flatter dashed curve running through it](/assets/blog/classic-papers/macaulay-1931-chart-iv-call-money-rates.png)
+
+Interest on loans to stockbrokers in New York (thin), smoothed with a 12-month moving average (dashed) and with Macaulay's 43-month weights (solid). Chart IV of @citet[macaulay1931].
+:::
+
+He warns that the ends of a smoothed curve can't be trusted. If they could "we should have the philosopher's stone which turns all things to gold." The first appendix also has his quick way of finding seasonal fluctuations: subtract a 12-month moving average, then average what's left for each month. That's still taught as classical decomposition.
+
 ## Coulomb explosion imaging
 
 [[reference:dalitz1953]]

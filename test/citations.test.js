@@ -153,3 +153,21 @@ test("a title that ends in a full stop is not followed by a second one", () => {
 
   assert.match(html, /Seventeenth Century B\.C<\/i>\. <i>The British Museum Quarterly<\/i>/);
 });
+
+test("an old work shows its original date before its edition's, in its reference and its citations", () => {
+  const md = markdownIt().use(markdownItCitations);
+  const html = md.render(
+    "[[reference:archimedes1897]]\n\nSee @citet[archimedes1897] and @citep[archimedes1897].",
+    {
+      referenceFile,
+      page: { url: "/old-work-test/" },
+    }
+  );
+
+  assert.match(
+    html,
+    /Archimedes \(before 212 BC\/1897\)\.<\/span>\s*<i>On Floating Bodies<\/i>\. In <i>The Works of Archimedes<\/i>, ed\. T\. L\. Heath, 253–300\. Cambridge University Press\./
+  );
+  assert.match(html, />Archimedes \(before 212 BC\/1897\)<\/a>/);
+  assert.match(html, /\(<a [^>]*>Archimedes, before 212 BC\/1897<\/a>\)/);
+});

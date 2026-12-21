@@ -1,6 +1,17 @@
 # The references that test/citations.test.js cites: copies of a few entries of the
 # classic papers post, so that the tests don't change when the post's references do
 
+archimedes1897:
+  authors: "Archimedes"
+  year: 1897
+  orig_year: "before 212 BC"
+  title: "On Floating Bodies"
+  type: chapter
+  book_title: "The Works of Archimedes"
+  editors: "T. L. Heath"
+  pages: "253–300"
+  publisher: "Cambridge University Press"
+
 deacon1933:
   authors: "Deacon, G. E. R."
   year: 1933

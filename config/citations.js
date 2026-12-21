@@ -42,6 +42,18 @@ function loadReferences(filename) {
 }
 
 /**
+ * The year a reference is shown with. An old work that we read in a later edition shows
+ * both, the way APA does: "before 212 BC/1897"
+ * @param {Object} ref - Reference object
+ * @param {string} [unknown] - What to show when the reference has no year
+ * @returns {string|number|undefined}
+ */
+function shownYear(ref, unknown) {
+  const year = ref.year || unknown;
+  return ref.orig_year ? `${ref.orig_year}/${year}` : year;
+}
+
+/**
  * Format a single reference for display
  * @param {Object} ref - Reference object
  * @param {string} key - Reference key
@@ -51,7 +63,7 @@ function formatReference(ref, key) {
   if (!ref) return `[Unknown reference: ${key}]`;
 
   const authors = ref.authors || "Unknown Author";
-  const year = ref.year || "Unknown Year";
+  const year = shownYear(ref, "Unknown Year");
   // A title that ends in a full stop of its own ("... Century B.C.") shares it with the one that follows
   const title = (ref.title || "Untitled").replace(/\.$/, "");
 
@@ -206,7 +218,7 @@ function citationAuthors(ref) {
  */
 export function formatCitep(ref, locator = "") {
   if (!ref) return "[Unknown]";
-  const year = ref.year || "Unknown";
+  const year = shownYear(ref, "Unknown");
   return locator
     ? `${citationAuthors(ref)}, ${year}, ${locator}`
     : `${citationAuthors(ref)}, ${year}`;
@@ -221,7 +233,7 @@ export function formatCitep(ref, locator = "") {
  */
 export function formatCitet(ref, locator = "") {
   if (!ref) return "[Unknown]";
-  const year = ref.year || "Unknown";
+  const year = shownYear(ref, "Unknown");
   return locator
     ? `${citationAuthors(ref)} (${year}, ${locator})`
     : `${citationAuthors(ref)} (${year})`;
@@ -268,7 +280,7 @@ export function markdownItCitations(md, options = {}) {
           type: ref.type || "",
           title: ref.title,
           authors: ref.authors && listedAuthors(ref.authors),
-          year: ref.year,
+          year: shownYear(ref),
           journal: ref.journal || ref.publisher || "",
           doi: ref.doi || ref.url || "",
         }).replace(/'/g, "&#39;");

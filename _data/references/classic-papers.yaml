@@ -1,3 +1,17 @@
+archimedes1897:
+  authors: "Archimedes"
+  year: 1897
+  orig_year: "before 212 BC"
+  title: "On Floating Bodies"
+  type: chapter
+  book_title: "The Works of Archimedes"
+  editors: "T. L. Heath"
+  pages: "253–300"
+  publisher: "Cambridge University Press"
+  pdf: "/assets/blog/classic-papers/Archimedes (1897), On Floating Bodies, The Works of Archimedes.pdf"
+  source: "https://archive.org/details/worksofarchimede00arch/page/253/mode/1up"
+  note: "Heath's English version in modern mathematical notation."
+
 birge1939:
   authors: "Birge, R. T."
   year: 1939

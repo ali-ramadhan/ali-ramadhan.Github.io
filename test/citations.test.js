@@ -171,3 +171,16 @@ test("an old work shows its original date before its edition's, in its reference
   assert.match(html, />Archimedes \(before 212 BC\/1897\)<\/a>/);
   assert.match(html, /\(<a [^>]*>Archimedes, before 212 BC\/1897<\/a>\)/);
 });
+
+test("a thesis names its degree and where it was written, in its reference and its hover card", () => {
+  const md = markdownIt().use(markdownItCitations);
+  const html = md.render("See @citep[ramadhan2017].\n\n[[bibliography]]", {
+    referenceFile,
+    page: { url: "/thesis-test/" },
+  });
+
+  assert.match(html, /Coulomb explosion imaging<\/i>\. MSc thesis, University of Waterloo\./);
+  const card = JSON.parse(html.match(/data-tooltip='([^']+)'/)[1].replace(/&quot;/g, '"'));
+  assert.equal(card.type, "thesis");
+  assert.equal(card.journal, "University of Waterloo");
+});

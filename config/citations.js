@@ -85,6 +85,10 @@ function formatReference(ref, key) {
     if (ref.editors) formatted += `, ed. ${ref.editors}`;
     if (ref.pages) formatted += `, ${ref.pages}`;
     if (ref.publisher) formatted += `. ${ref.publisher}`;
+  } else if (ref.type === "thesis") {
+    // "MSc thesis, University of Waterloo"
+    formatted += `. ${ref.degree ? `${ref.degree} thesis` : "Thesis"}`;
+    if (ref.institution) formatted += `, ${ref.institution}`;
   } else if (ref.type === "report") {
     if (ref.series) formatted += `. ${ref.series}`;
     if (ref.institution) formatted += `, ${ref.institution}`;
@@ -281,7 +285,9 @@ export function markdownItCitations(md, options = {}) {
           title: ref.title,
           authors: ref.authors && listedAuthors(ref.authors),
           year: shownYear(ref),
-          journal: ref.journal || ref.publisher || "",
+          // what the hover card shows after the title: for a thesis, where it was written
+          journal:
+            ref.journal || ref.publisher || (ref.type === "thesis" && ref.institution) || "",
           doi: ref.doi || ref.url || "",
         }).replace(/'/g, "&#39;");
 

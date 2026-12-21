@@ -17,6 +17,7 @@ const TYPE_LABELS = {
   book: "Book",
   chapter: "Book chapter",
   report: "Report",
+  thesis: "Thesis",
   preprint: "Preprint",
 };
 

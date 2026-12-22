@@ -1,0 +1,28 @@
+{#
+  Links from one page of a series, like a topic of the classic papers, to its neighbours
+  and to the post that lists them all. The page's data says which series it is in:
+  `series.collection` names the collection that holds its pages in order, and `series.url`
+  and `series.label` are the link to the post. Each page gives its short name in `topic`.
+#}
+{% set seriesPages = collections[series.collection] %}
+{% set seriesIndex = -1 %}
+{% for seriesPage in seriesPages %}
+  {% if seriesPage.url == page.url %}
+    {% set seriesIndex = loop.index0 %}
+  {% endif %}
+{% endfor %}
+
+{% set prevPage = seriesPages[seriesIndex - 1] if seriesIndex > 0 else null %}
+{% set nextPage = seriesPages[seriesIndex + 1] if seriesIndex >= 0 and seriesIndex < seriesPages.length - 1 else null %}
+
+<div class="blog-post-breadcrumb">
+  {% if prevPage %}
+  <a href="{{ prevPage.url }}">← {{ prevPage.data.topic }}</a>
+  <span class="breadcrumb-separator">|</span>
+  {% endif %}
+  <a href="{{ series.url }}">↑ {{ series.label }}</a>
+  {% if nextPage %}
+  <span class="breadcrumb-separator">|</span>
+  <a href="{{ nextPage.url }}">{{ nextPage.data.topic }} →</a>
+  {% endif %}
+</div>

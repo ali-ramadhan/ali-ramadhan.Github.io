@@ -21,6 +21,14 @@ eleventyExcludeFromCollections: true
   </url>
   {%- endfor %}
 
+  {# Classic papers, one page per topic #}
+  {%- for topic in collections.classicPapers %}
+  <url>
+    <loc>https://aliramadhan.me{{ topic.url }}</loc>
+    <lastmod>{{ topic.date | dateDisplay }}</lastmod>
+  </url>
+  {%- endfor %}
+
   {# Project Euler collection (regular + bonus problems) #}
   {%- for problem in collections.allEuler %}
   <url>

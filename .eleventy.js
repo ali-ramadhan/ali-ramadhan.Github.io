@@ -104,6 +104,14 @@ export default function (eleventyConfig) {
       });
   });
 
+  // Create a collection for the topic pages of the classic papers post, in the
+  // order given by each page's `order`
+  eleventyConfig.addCollection("classicPapers", function (collectionApi) {
+    return collectionApi.getFilteredByGlob("blog/classic-papers/*.md")
+      .filter(topic => !topic.data.hidden)
+      .sort((a, b) => a.data.order - b.data.order);
+  });
+
   // Create a collection for Project Euler problems
   eleventyConfig.addCollection("euler", function (collectionApi) {
     return collectionApi.getFilteredByGlob("blog/project-euler/problem-*.md")

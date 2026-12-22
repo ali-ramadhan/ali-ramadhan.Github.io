@@ -1,0 +1,9 @@
+{
+  "layout": "blog-post",
+  "numberHeaders": false,
+  "series": {
+    "collection": "classicPapers",
+    "url": "/blog/posts/classic-papers/",
+    "label": "All topics"
+  }
+}

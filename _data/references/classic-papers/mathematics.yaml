@@ -1,0 +1,66 @@
+glanville1927:
+  authors: "Glanville, S. R. K."
+  year: 1927
+  title: "The Mathematical Leather Roll in the British Museum"
+  type: article
+  journal: "The Journal of Egyptian Archaeology"
+  volume: "13"
+  issue: "3/4"
+  pages: "232–239, plates LVIII–LXII"
+  doi: "https://doi.org/10.1177/030751332701300139"
+  pdf: "/assets/blog/classic-papers/Glanville (1927), The Mathematical Leather Roll in the British Museum, The Journal of Egyptian Archaeology.pdf"
+
+henderson1916:
+  authors: "Henderson, R."
+  year: 1916
+  title: "Note on Graduation by Adjusted Average"
+  type: article
+  journal: "Transactions of the Actuarial Society of America"
+  volume: "17"
+  pages: "43–48"
+  pdf: "/assets/blog/classic-papers/Henderson (1916), Note on Graduation by Adjusted Average, Transactions of the Actuarial Society of America.pdf"
+  source: "https://archive.org/details/transactions17actuuoft/page/43/mode/1up"
+
+macaulay1931:
+  authors: "Macaulay, F. R."
+  year: 1931
+  title: "The Smoothing of Time Series"
+  type: book
+  publisher: "National Bureau of Economic Research"
+  pdf: "/assets/blog/classic-papers/Macaulay (1931), The Smoothing of Time Series, National Bureau of Economic Research.pdf"
+  source:
+    NBER: "https://www.nber.org/books-and-chapters/smoothing-time-series"
+  note: "Made from NBER's photocopy, so some letters are broken."
+
+scott1927:
+  authors: "Scott, A., & Hall, H. R."
+  year: 1927
+  title: "Laboratory Notes: Egyptian Leather Roll of the Seventeenth Century B.C."
+  type: article
+  journal: "The British Museum Quarterly"
+  volume: "2"
+  issue: "2"
+  pages: "56–57, plate XXXIV"
+  doi: "https://doi.org/10.2307/4420849"
+  pdf: "/assets/blog/classic-papers/Scott & Hall (1927), Laboratory Notes - Egyptian Leather Roll of the Seventeenth Century B.C., The British Museum Quarterly.pdf"
+  source: "https://archive.org/details/britishmuseumqua00brit_0/page/n103/mode/1up"
+
+findley1998:
+  authors: "Findley, D. F., Monsell, B. C., Bell, W. R., Otto, M. C., & Chen, B.-C."
+  year: 1998
+  title: "New Capabilities and Methods of the X-12-ARIMA Seasonal-Adjustment Program"
+  type: article
+  journal: "Journal of Business & Economic Statistics"
+  volume: "16"
+  issue: "2"
+  pages: "127–152"
+  doi: "https://doi.org/10.1080/07350015.1998.10524743"
+
+ramadhan2017:
+  authors: "Ramadhan, A."
+  year: 2017
+  title: "Molecular movies and geometry reconstruction using Coulomb explosion imaging"
+  type: thesis
+  degree: "MSc"
+  institution: "University of Waterloo"
+  url: "https://hdl.handle.net/10012/12190"

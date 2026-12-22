@@ -57,6 +57,9 @@
     <main class="blog-post-main">
       <article class="blog-post">
         <header class="blog-post-full-header">
+          {% if series %}
+          {% include "series-nav.html" %}
+          {% endif %}
           <h1 class="blog-post-full-title">{{ title }}</h1>
           {% if subtitle %}
           <h2 class="blog-post-subtitle">{{ subtitle }}</h2>
